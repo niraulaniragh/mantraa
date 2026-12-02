@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mantraa - AI Automation Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --primary: #d4af37; --bg: #0a0a0a; --card: #1a1a1a; --border: #2a2a2a; }
+        body { background: var(--bg); color: #ededed; font-family: system-ui, sans-serif; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+        .btn-primary { background: var(--primary); color: #000; padding: 10px 20px; border-radius: 8px; font-weight: 600; }
+        .btn-primary:hover { background: #b8972e; }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-secondary { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 10px 20px; border-radius: 8px; }
+        .btn-secondary:hover { background: var(--primary); color: #000; }
+        .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #888; cursor: pointer; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(212, 175, 55, 0.1); color: var(--primary); }
+        .stat-card { background: linear-gradient(135deg, #1a1a1a, #252525); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+        .badge-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+        .badge-tiktok { background: #000; border: 1px solid #25f4ee; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+        .badge-google { background: #4285f4; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+        .review-positive { border-left: 4px solid #22c55e; }
+        .review-negative { border-left: 4px solid #ef4444; }
+        .upload-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 40px; text-align: center; cursor: pointer; }
+        .upload-zone:hover { border-color: var(--primary); background: rgba(212, 175, 55, 0.05); }
+        input, select, textarea { background: #111; border: 1px solid #2a2a2a; border-radius: 8px; padding: 12px; color: white; width: 100%; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div id="app" class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 h-screen bg-[#111] border-r border-[#2a2a2a] fixed left-0 top-0 p-4 flex flex-col">
+            <div class="mb-8 p-4">
+                <h1 class="text-2xl font-bold"><span class="text-[#d4af37]">The</span> Mantraa</h1>
+                <p class="text-xs text-gray-500 mt-1">AI Automation Hub</p>
+            </div>
+            <nav class="flex-1 space-y-2" id="nav">
+                <div class="sidebar-link active" data-tab="dashboard"><span class="text-xl">📊</span><span>Dashboard</span></div>
+                <div class="sidebar-link" data-tab="content"><span class="text-xl">🎬</span><span>Content Studio</span></div>
+                <div class="sidebar-link" data-tab="schedule"><span class="text-xl">📅</span><span>Post Scheduler</span></div>
+                <div class="sidebar-link" data-tab="reviews"><span class="text-xl">⭐</span><span>Review Manager</span></div>
+                <div class="sidebar-link" data-tab="settings"><span class="text-xl">⚙️</span><span>Settings</span></div>
+            </nav>
+            <div class="card p-4 mt-4">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-2 h-2 rounded-full bg-green-500" id="status-dot"></div>
+                    <span class="text-sm text-gray-400">AI Status</span>
+                </div>
+                <p class="text-xs" id="ai-status">Checking...</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-64 p-8 flex-1" id="main-content">
+            <div class="text-center py-20">Loading...</div>
+        </main>
+    </div>
+
+    <script>
+        let currentTab = 'dashboard';
+
+        // API Helper
+        async function api(endpoint, options = {}) {
+            try {
+                const response = await fetch(`/api${endpoint}`, {
+                    headers: { 'Content-Type': 'application/json', ...options.headers },
+                    ...options
+                });
+                return response.json();
+            } catch (e) {
+                console.error('API Error:', e);
+                return { error: e.message };
+            }
+        }
+
+        // Navigation
+        document.getElementById('nav').addEventListener('click', (e) => {
+            const link = e.target.closest('.sidebar-link');
+            if (link) {
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                currentTab = link.dataset.tab;
+                renderContent();
+            }
+        });
+
+        // Check AI Status
+        async function checkAIStatus() {
+            const data = await api('/settings');
+            const statusEl = document.getElementById('ai-status');
+            const dotEl = document.getElementById('status-dot');
+            
+            if (data.claude_api_key) {
+                statusEl.textContent = 'Claude AI connected';
+                statusEl.className = 'text-xs text-green-400';
+                dotEl.className = 'w-2 h-2 rounded-full bg-green-500';
+            } else {
+                statusEl.textContent = 'API key needed';
+                statusEl.className = 'text-xs text-yellow-400';
+                dotEl.className = 'w-2 h-2 rounded-full bg-yellow-500';
+            }
+        }
+
+        // Render Content
+        async function renderContent() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = '<div class="text-center py-20 animate-pulse">Loading...</div>';
+
+            switch(currentTab) {
+                case 'dashboard': await renderDashboard(); break;
+                case 'content': renderContentStudio(); break;
+                case 'schedule': await renderScheduler(); break;
+                case 'reviews': await renderReviews(); break;
+                case 'settings': await renderSettings(); break;
+            }
+        }
+
+        // Dashboard
+        async function renderDashboard() {
+            const [activity, reviews, posts] = await Promise.all([
+                api('/activity?limit=5'),
+                api('/reviews?limit=5&responded=false'),
+                api('/posts?status=scheduled')
+            ]);
+
+            const pending = (reviews.reviews || []).filter(r => !r.response);
+            const negative = pending.filter(r => r.rating < 4);
+
+            document.getElementById('main-content').innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-3xl font-bold">Welcome back! 👋</h2>
+                            <p class="text-gray-400 mt-1">Here's what's happening with The Mantraa today</p>
+                        </div>
+                        <button class="btn-primary" onclick="switchTab('content')">+ New Post</button>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="stat-card"><span class="text-3xl">📱</span><p class="text-3xl font-bold mt-4">${(posts.posts || []).length}</p><p class="text-sm text-gray-400">Scheduled</p></div>
+                        <div class="stat-card"><span class="text-3xl">⭐</span><p class="text-3xl font-bold mt-4">${pending.length}</p><p class="text-sm text-gray-400">Pending Reviews</p></div>
+                        <div class="stat-card"><span class="text-3xl">⚠️</span><p class="text-3xl font-bold mt-4 ${negative.length ? 'text-red-400' : 'text-green-400'}">${negative.length}</p><p class="text-sm text-gray-400">Need Attention</p></div>
+                        <div class="stat-card"><span class="text-3xl">🤖</span><p class="text-3xl font-bold mt-4">${(activity.activities || []).length}</p><p class="text-sm text-gray-400">AI Actions</p></div>
+                    </div>
+
+                    ${negative.length ? `<div class="bg-red-500/10 border border-red-500/30 rounded-lg p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3"><span class="text-2xl">⚠️</span><div><p class="font-semibold text-red-400">Negative Review Alert</p><p class="text-sm text-gray-400">${negative.length} review(s) need attention</p></div></div>
+                        <button class="btn-secondary" onclick="switchTab('reviews')">View Reviews</button>
+                    </div>` : ''}
+
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4">🤖 AI Activity Log</h3>
+                        <div class="space-y-2">
+                            ${(activity.activities || []).length === 0 ? '<p class="text-gray-500 text-center py-4">No activity yet</p>' :
+                                (activity.activities || []).map(a => `
+                                    <div class="flex items-center gap-3 text-sm p-2 hover:bg-[#111] rounded">
+                                        <span class="${a.status === 'success' ? 'text-green-400' : 'text-red-400'}">${a.status === 'success' ? '✓' : '✗'}</span>
+                                        <span class="text-gray-300">${a.action}</span>
+                                        ${a.details ? `<span class="text-gray-500">- ${a.details}</span>` : ''}
+                                        <span class="text-gray-600 ml-auto">${timeAgo(a.created_at)}</span>
+                                    </div>
+                                `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Content Studio
+        function renderContentStudio() {
+            document.getElementById('main-content').innerHTML = `
+                <div class="space-y-6">
+                    <div><h2 class="text-3xl font-bold">Content Studio 🎬</h2><p class="text-gray-400 mt-1">Generate AI scripts for your content</p></div>
+                    <div id="content-error" class="hidden bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-red-400"></div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="card p-6">
+                            <h3 class="text-lg font-semibold mb-4">Upload Media</h3>
+                            <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+                                <input type="file" id="file-input" multiple accept="video/*,image/*" class="hidden" onchange="handleUpload(this.files)">
+                                <div class="text-5xl mb-4">📁</div>
+                                <p class="text-gray-300 mb-2">Click to upload media</p>
+                                <p class="text-gray-500 text-sm">MP4, MOV, JPG, PNG</p>
+                            </div>
+                            <div id="uploaded-files" class="mt-4 space-y-2"></div>
+                        </div>
+                        <div class="card p-6">
+                            <h3 class="text-lg font-semibold mb-4">AI Script Generator</h3>
+                            <div class="space-y-4">
+                                <div><label class="block text-sm text-gray-400 mb-2">Content Type</label><select id="content-type"><option value="reel">Instagram Reel</option><option value="post">Post Caption</option><option value="story">Story</option></select></div>
+                                <div><label class="block text-sm text-gray-400 mb-2">Platform</label><select id="platform"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option></select></div>
+                                <div><label class="block text-sm text-gray-400 mb-2">Tone</label><select id="tone"><option>Engaging & Fun</option><option>Professional & Elegant</option><option>Casual & Friendly</option></select></div>
+                                <div><label class="block text-sm text-gray-400 mb-2">Focus</label><select id="focus"><option>Food & Dishes</option><option>Ambiance & Interior</option><option>Chef & Kitchen</option><option>Customer Experience</option></select></div>
+                                <button class="btn-primary w-full" id="generate-btn" onclick="generateScript()">🤖 Generate AI Script</button>
+                            </div>
+                            <div id="script-result" class="mt-4 hidden">
+                                <div class="flex justify-between mb-2"><label class="text-sm text-gray-400">Generated Script</label><button class="text-xs text-[#d4af37]" onclick="navigator.clipboard.writeText(document.getElementById('script-text').textContent)">Copy</button></div>
+                                <div id="script-text" class="bg-[#111] border border-[#2a2a2a] rounded-lg p-4 text-sm whitespace-pre-wrap text-gray-300 max-h-80 overflow-y-auto"></div>
+                                <button class="btn-secondary w-full mt-4" onclick="generateScript()">Regenerate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function handleUpload(files) {
+            const formData = new FormData();
+            for (let f of files) formData.append('files', f);
+            const data = await fetch('/api/upload', { method: 'POST', body: formData }).then(r => r.json());
+            if (data.files) {
+                document.getElementById('uploaded-files').innerHTML = data.files.map(f => `
+                    <div class="flex items-center justify-between p-3 bg-[#111] rounded-lg">
+                        <span class="text-sm">${f.originalName}</span>
+                        <span class="text-green-400 text-sm">✓</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function generateScript() {
+            const btn = document.getElementById('generate-btn');
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Generating...';
+            document.getElementById('content-error').classList.add('hidden');
+
+            const data = await api('/ai/generate-script', {
+                method: 'POST',
+                body: JSON.stringify({
+                    contentType: document.getElementById('content-type').value,
+                    platform: document.getElementById('platform').value,
+                    tone: document.getElementById('tone').value,
+                    focus: document.getElementById('focus').value
+                })
+            });
+
+            btn.disabled = false;
+            btn.innerHTML = '🤖 Generate AI Script';
+
+            if (data.error) {
+                document.getElementById('content-error').textContent = data.error;
+                document.getElementById('content-error').classList.remove('hidden');
+            } else {
+                document.getElementById('script-text').textContent = data.script;
+                document.getElementById('script-result').classList.remove('hidden');
+            }
+        }
+
+        // Reviews
+        async function renderReviews() {
+            const data = await api('/reviews');
+            const reviews = data.reviews || [];
+            const pending = reviews.filter(r => !r.response);
+            const positive = pending.filter(r => r.rating >= 4);
+            const negative = pending.filter(r => r.rating < 4);
+
+            document.getElementById('main-content').innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div><h2 class="text-3xl font-bold">Review Manager ⭐</h2><p class="text-gray-400 mt-1">Monitor and respond to reviews</p></div>
+                        <button class="btn-secondary" onclick="addTestReview()">+ Add Test Review</button>
+                    </div>
+                    <div id="review-error" class="hidden bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-red-400"></div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="stat-card"><p class="text-3xl font-bold">${reviews.length}</p><p class="text-sm text-gray-400">Total</p></div>
+                        <div class="stat-card"><p class="text-3xl font-bold text-green-400">${positive.length}</p><p class="text-sm text-gray-400">Positive</p></div>
+                        <div class="stat-card"><p class="text-3xl font-bold text-red-400">${negative.length}</p><p class="text-sm text-gray-400">Negative</p></div>
+                        <div class="stat-card"><p class="text-3xl font-bold text-[#d4af37]">${reviews.filter(r => r.response).length}</p><p class="text-sm text-gray-400">Responded</p></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="card p-6">
+                            <h3 class="text-lg font-semibold text-green-400 mb-4">✨ Positive (${positive.length})</h3>
+                            <div class="space-y-4 max-h-[500px] overflow-y-auto">
+                                ${positive.length === 0 ? '<p class="text-center text-gray-500 py-8">No pending positive reviews</p>' : positive.map(r => reviewCard(r, true)).join('')}
+                            </div>
+                        </div>
+                        <div class="card p-6">
+                            <h3 class="text-lg font-semibold text-red-400 mb-4">⚠️ Needs Attention (${negative.length})</h3>
+                            <div class="space-y-4 max-h-[500px] overflow-y-auto">
+                                ${negative.length === 0 ? '<div class="text-center py-8 text-gray-500"><span class="text-4xl">🎉</span><p class="mt-2">No negative reviews!</p></div>' : negative.map(r => reviewCard(r, false)).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function reviewCard(r, isPositive) {
+            const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+            return `
+                <div class="bg-[#111] rounded-lg p-4 ${isPositive ? 'review-positive' : 'review-negative'}">
+                    <div class="flex justify-between mb-2"><span class="badge-google">${r.platform}</span><span class="text-yellow-400">${stars}</span></div>
+                    <p class="text-sm font-medium mb-1">${r.author_name}</p>
+                    <p class="text-sm text-gray-300 mb-3">${r.text}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-500">${timeAgo(r.review_time)}</span>
+                        ${isPositive ? `<button class="text-xs text-[#d4af37]" onclick="generateResponse(${r.id}, '${r.author_name}', ${r.rating}, '${r.text.replace(/'/g, "\\'")}', '${r.platform}')">Generate AI Response →</button>` : ''}
+                    </div>
+                    <div id="resp-${r.id}" class="mt-3 hidden">
+                        <textarea id="resp-text-${r.id}" class="w-full mb-2" rows="3"></textarea>
+                        <div class="flex gap-2"><button class="btn-primary text-xs py-2" onclick="sendResponse(${r.id})">Send</button><button class="btn-secondary text-xs py-2" onclick="generateResponse(${r.id}, '${r.author_name}', ${r.rating}, '${r.text.replace(/'/g, "\\'")}', '${r.platform}')">Regenerate</button></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function generateResponse(id, name, rating, text, platform) {
+            const data = await api('/ai/generate-response', {
+                method: 'POST',
+                body: JSON.stringify({ authorName: name, rating, text, platform })
+            });
+            if (data.response) {
+                document.getElementById(`resp-${id}`).classList.remove('hidden');
+                document.getElementById(`resp-text-${id}`).value = data.response;
+            } else if (data.error) {
+                document.getElementById('review-error').textContent = data.error;
+                document.getElementById('review-error').classList.remove('hidden');
+            }
+        }
+
+        async function sendResponse(id) {
+            const response = document.getElementById(`resp-text-${id}`).value;
+            await api('/reviews', { method: 'POST', body: JSON.stringify({ action: 'respond', reviewId: id, response }) });
+            renderReviews();
+        }
+
+        async function addTestReview() {
+            const ratings = [5, 5, 5, 4, 4, 3, 2];
+            const rating = ratings[Math.floor(Math.random() * ratings.length)];
+            const texts = { 5: ["Amazing!", "Best Indian in Barcelona!"], 4: ["Great food, bit slow"], 3: ["Decent"], 2: ["Disappointed"] };
+            const names = ["Maria G.", "John D.", "Sophie L.", "Carlos M."];
+            await api('/reviews', { method: 'POST', body: JSON.stringify({
+                action: 'add', platform: 'Google', author_name: names[Math.floor(Math.random() * names.length)],
+                rating, text: texts[rating][Math.floor(Math.random() * texts[rating].length)]
+            })});
+            renderReviews();
+        }
+
+        // Scheduler
+        async function renderScheduler() {
+            const data = await api('/posts');
+            document.getElementById('main-content').innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div><h2 class="text-3xl font-bold">Post Scheduler 📅</h2></div>
+                        <button class="btn-primary" onclick="schedulePost()">+ Schedule Post</button>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4">📋 Scheduled Queue</h3>
+                        <div class="space-y-3">
+                            ${(data.posts || []).length === 0 ? '<p class="text-center text-gray-500 py-8">No scheduled posts</p>' :
+                                (data.posts || []).map(p => `
+                                    <div class="flex items-center justify-between p-4 bg-[#111] rounded-lg">
+                                        <div class="flex items-center gap-4">
+                                            <span class="${p.platform === 'instagram' ? 'badge-instagram' : 'badge-tiktok'}">${p.platform}</span>
+                                            <span class="text-sm">${new Date(p.scheduled_time).toLocaleString()}</span>
+                                        </div>
+                                        <span class="text-xs px-2 py-1 rounded bg-yellow-500/20 text-yellow-400">${p.status}</span>
+                                    </div>
+                                `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function schedulePost() {
+            await api('/posts', { method: 'POST', body: JSON.stringify({
+                action: 'schedule', platform: 'instagram',
+                scheduledTime: new Date(Date.now() + 86400000).toISOString()
+            })});
+            renderScheduler();
+        }
+
+        // Settings
+        async function renderSettings() {
+            const data = await api('/settings');
+            document.getElementById('main-content').innerHTML = `
+                <div class="space-y-6">
+                    <div><h2 class="text-3xl font-bold">Settings ⚙️</h2></div>
+                    <div id="settings-msg" class="hidden rounded-lg p-4"></div>
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4">🏪 Business Info</h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div><label class="block text-sm text-gray-400 mb-2">Business Name</label><input id="business_name" value="${data.business_name || ''}"></div>
+                            <div><label class="block text-sm text-gray-400 mb-2">Website</label><input id="website" value="${data.website || ''}"></div>
+                            <div><label class="block text-sm text-gray-400 mb-2">Email</label><input id="email" value="${data.email || ''}" placeholder="owner@themantraa.com"></div>
+                            <div><label class="block text-sm text-gray-400 mb-2">Posts/day</label><select id="posts_per_day"><option ${data.posts_per_day==1?'selected':''}>1</option><option ${data.posts_per_day==2?'selected':''}>2</option><option ${data.posts_per_day==3?'selected':''}>3</option></select></div>
+                        </div>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4">🤖 AI Configuration</h3>
+                        <div class="space-y-4">
+                            <div><label class="block text-sm text-gray-400 mb-2">Claude API Key</label>
+                                <div class="flex gap-2"><input type="password" id="claude_api_key" placeholder="${data.claude_api_key || 'sk-ant-...'}"><button class="btn-primary" onclick="saveApiKey()">Save Key</button></div>
+                                <p class="text-xs text-gray-500 mt-1">Get from <a href="https://console.anthropic.com/" target="_blank" class="text-[#d4af37]">console.anthropic.com</a></p>
+                            </div>
+                            <div><label class="block text-sm text-gray-400 mb-2">Brand Voice</label><select id="brand_voice"><option ${data.brand_voice==='Warm & Welcoming'?'selected':''}>Warm & Welcoming</option><option ${data.brand_voice==='Professional & Elegant'?'selected':''}>Professional & Elegant</option></select></div>
+                            <div><label class="block text-sm text-gray-400 mb-2">Hashtags</label><input id="hashtags" value="${data.hashtags || ''}"></div>
+                            <div><label class="block text-sm text-gray-400 mb-2">Keywords</label><input id="keywords" value="${data.keywords || ''}"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="saveSettings()">Save All Settings</button>
+                </div>
+            `;
+        }
+
+        async function saveApiKey() {
+            const key = document.getElementById('claude_api_key').value;
+            if (!key) return;
+            await api('/settings', { method: 'PUT', body: JSON.stringify({ claude_api_key: key }) });
+            showMsg('settings-msg', 'API Key saved!', 'success');
+            document.getElementById('claude_api_key').value = '';
+            checkAIStatus();
+        }
+
+        async function saveSettings() {
+            await api('/settings', { method: 'PUT', body: JSON.stringify({
+                business_name: document.getElementById('business_name').value,
+                website: document.getElementById('website').value,
+                email: document.getElementById('email').value,
+                posts_per_day: parseInt(document.getElementById('posts_per_day').value),
+                brand_voice: document.getElementById('brand_voice').value,
+                hashtags: document.getElementById('hashtags').value,
+                keywords: document.getElementById('keywords').value
+            })});
+            showMsg('settings-msg', 'Settings saved!', 'success');
+        }
+
+        // Utils
+        function timeAgo(d) {
+            if (!d) return '';
+            const diff = (Date.now() - new Date(d)) / 60000;
+            if (diff < 1) return 'Just now';
+            if (diff < 60) return `${Math.floor(diff)}m ago`;
+            if (diff < 1440) return `${Math.floor(diff/60)}h ago`;
+            return `${Math.floor(diff/1440)}d ago`;
+        }
+
+        function showMsg(id, text, type) {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.className = `rounded-lg p-4 ${type === 'success' ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'}`;
+            el.classList.remove('hidden');
+        }
+
+        function switchTab(tab) {
+            document.querySelector(`[data-tab="${tab}"]`).click();
+        }
+
+        // Init
+        checkAIStatus();
+        renderContent();
+    </script>
+</body>
+</html>
