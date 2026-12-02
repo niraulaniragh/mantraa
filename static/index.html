@@ -6,542 +6,645 @@
     <title>Mantraa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=SF+Mono:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         :root {
-            --bg-base: #0c0c0c;
-            --bg-subtle: #141414;
-            --bg-muted: #1a1a1a;
-            --bg-emphasis: #232323;
-            --border-default: rgba(255,255,255,0.08);
-            --border-muted: rgba(255,255,255,0.04);
-            --text-primary: #ececec;
-            --text-secondary: #888;
-            --text-tertiary: #555;
-            --accent: #d4a853;
-            --accent-subtle: rgba(212,168,83,0.12);
-            --green: #3fb950;
-            --green-subtle: rgba(63,185,80,0.15);
-            --red: #f85149;
-            --red-subtle: rgba(248,81,73,0.15);
-            --orange: #d29922;
-            --orange-subtle: rgba(210,153,34,0.15);
+            --bg-0: #0a0a0b;
+            --bg-1: #111113;
+            --bg-2: #18181b;
+            --bg-3: #232326;
+            --border: rgba(255,255,255,0.08);
+            --border-light: rgba(255,255,255,0.12);
+            --text-1: #fafafa;
+            --text-2: #a0a0a0;
+            --text-3: #666;
+            --gold: #d4a853;
+            --gold-dim: rgba(212,168,83,0.15);
+            --green: #34d399;
+            --green-dim: rgba(52,211,153,0.15);
+            --red: #f87171;
+            --red-dim: rgba(248,113,113,0.15);
+            --orange: #fbbf24;
         }
 
-        html { 
-            font-size: 14px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
+        html { font-size: 14px; }
+        
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg-base);
-            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-0);
+            color: var(--text-1);
             line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-0); }
+        ::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 4px; }
+
+        /* Layout */
+        .app {
+            display: flex;
             min-height: 100vh;
         }
 
-        ::selection { background: var(--accent); color: #000; }
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--bg-emphasis); border-radius: 5px; border: 2px solid var(--bg-base); }
-
-        a { color: inherit; text-decoration: none; }
-
-        /* App Shell */
-        .app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-
         /* Sidebar */
         .sidebar {
-            background: var(--bg-base);
-            border-right: 1px solid var(--border-muted);
+            width: 240px;
+            background: var(--bg-0);
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
             display: flex;
             flex-direction: column;
-            position: fixed;
-            width: 220px;
-            height: 100vh;
-            overflow-y: auto;
         }
 
-        .sidebar-header {
-            padding: 20px 16px;
+        .logo {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .logo-mark {
-            width: 28px;
-            height: 28px;
-            background: linear-gradient(135deg, var(--accent) 0%, #b8923d 100%);
-            border-radius: 6px;
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gold), #b8923d);
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 600;
-            font-size: 13px;
+            font-weight: 700;
+            font-size: 14px;
             color: #000;
         }
 
         .logo-text {
+            font-size: 16px;
             font-weight: 600;
-            font-size: 15px;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.5px;
         }
 
-        .sidebar-nav { flex: 1; padding: 8px; }
+        .nav {
+            flex: 1;
+            padding: 16px 12px;
+            overflow-y: auto;
+        }
 
-        .nav-group { margin-bottom: 20px; }
+        .nav-section {
+            margin-bottom: 24px;
+        }
 
-        .nav-group-title {
+        .nav-title {
             font-size: 11px;
-            font-weight: 500;
-            color: var(--text-tertiary);
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            padding: 8px 10px 6px;
+            color: var(--text-3);
+            padding: 0 12px 8px;
         }
 
-        .nav-link {
+        .nav-item {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 10px;
-            border-radius: 6px;
-            color: var(--text-secondary);
-            font-size: 13px;
-            font-weight: 450;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-2);
             cursor: pointer;
             transition: all 0.15s;
-            position: relative;
+            font-size: 14px;
+            font-weight: 500;
         }
 
-        .nav-link:hover { 
-            color: var(--text-primary);
-            background: var(--bg-muted);
+        .nav-item:hover {
+            background: var(--bg-2);
+            color: var(--text-1);
         }
 
-        .nav-link.active {
-            color: var(--text-primary);
-            background: var(--bg-muted);
+        .nav-item.active {
+            background: var(--gold-dim);
+            color: var(--gold);
         }
 
-        .nav-link.active::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 2px;
-            height: 16px;
-            background: var(--accent);
-            border-radius: 0 1px 1px 0;
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
-
-        .nav-link svg {
-            width: 16px;
-            height: 16px;
-            opacity: 0.7;
-        }
-
-        .nav-link.active svg { opacity: 1; }
 
         .nav-badge {
             margin-left: auto;
             background: var(--red);
             color: #fff;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 600;
-            padding: 2px 6px;
+            padding: 2px 7px;
             border-radius: 10px;
-            min-width: 18px;
-            text-align: center;
         }
 
         .sidebar-footer {
-            padding: 16px;
-            border-top: 1px solid var(--border-muted);
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
         }
 
-        .status-row {
+        .ai-status {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 12px;
-            color: var(--text-tertiary);
+            font-size: 13px;
+            color: var(--text-3);
         }
 
-        .status-dot {
-            width: 6px;
-            height: 6px;
+        .ai-dot {
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: var(--orange);
         }
 
-        .status-dot.online { background: var(--green); }
+        .ai-dot.online {
+            background: var(--green);
+        }
 
-        /* Main Area */
-        .main { margin-left: 220px; }
+        /* Main */
+        .main {
+            flex: 1;
+            margin-left: 240px;
+        }
 
-        .topbar {
+        .header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(12,12,12,0.85);
+            background: rgba(10,10,11,0.9);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-muted);
-            padding: 0 24px;
-            height: 52px;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
-        .page-title {
-            font-size: 13px;
+        .header-title {
+            font-size: 14px;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: var(--text-2);
         }
 
-        .topbar-actions { display: flex; gap: 8px; }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .content {
+            padding: 32px;
+            max-width: 1200px;
+        }
 
         /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            height: 32px;
-            padding: 0 12px;
+            gap: 8px;
+            padding: 10px 16px;
             font-family: inherit;
             font-size: 13px;
             font-weight: 500;
-            border-radius: 6px;
+            border-radius: 8px;
             border: none;
             cursor: pointer;
             transition: all 0.15s;
         }
 
-        .btn svg { width: 15px; height: 15px; }
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
 
-        .btn-primary {
-            background: var(--accent);
+        .btn-gold {
+            background: var(--gold);
             color: #000;
         }
-        .btn-primary:hover { filter: brightness(1.1); }
 
-        .btn-secondary {
-            background: var(--bg-muted);
-            color: var(--text-primary);
-            border: 1px solid var(--border-default);
+        .btn-gold:hover {
+            background: #e0b55f;
         }
-        .btn-secondary:hover { background: var(--bg-emphasis); }
+
+        .btn-dark {
+            background: var(--bg-2);
+            color: var(--text-1);
+            border: 1px solid var(--border);
+        }
+
+        .btn-dark:hover {
+            background: var(--bg-3);
+        }
 
         .btn-ghost {
             background: transparent;
-            color: var(--text-secondary);
-        }
-        .btn-ghost:hover { 
-            background: var(--bg-muted);
-            color: var(--text-primary);
+            color: var(--text-2);
+            padding: 8px 12px;
         }
 
-        .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
-        .btn-sm svg { width: 14px; height: 14px; }
+        .btn-ghost:hover {
+            background: var(--bg-2);
+            color: var(--text-1);
+        }
 
-        .btn:disabled { opacity: 0.5; pointer-events: none; }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
 
-        /* Content Area */
-        .content { padding: 24px; max-width: 1200px; }
-
-        /* Metric Cards */
-        .metrics {
+        /* Stats */
+        .stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 24px;
+            gap: 16px;
+            margin-bottom: 32px;
         }
 
-        .metric {
-            background: var(--bg-subtle);
-            border: 1px solid var(--border-muted);
-            border-radius: 10px;
-            padding: 16px;
+        .stat {
+            background: var(--bg-1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
         }
 
-        .metric-label {
-            font-size: 12px;
-            color: var(--text-tertiary);
-            margin-bottom: 6px;
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-3);
+            margin-bottom: 8px;
         }
 
-        .metric-value {
-            font-size: 28px;
-            font-weight: 600;
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
             letter-spacing: -1px;
-            line-height: 1.1;
         }
 
-        .metric-change {
-            font-size: 11px;
-            margin-top: 6px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
+        .stat-hint {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-top: 8px;
         }
 
-        .metric-change.positive { color: var(--green); }
-        .metric-change.negative { color: var(--red); }
-        .metric-change.neutral { color: var(--text-tertiary); }
+        .stat-hint.green { color: var(--green); }
+        .stat-hint.red { color: var(--red); }
 
         /* Cards */
         .card {
-            background: var(--bg-subtle);
-            border: 1px solid var(--border-muted);
-            border-radius: 10px;
+            background: var(--bg-1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
             overflow: hidden;
         }
 
         .card-header {
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border-muted);
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .card-title {
-            font-size: 13px;
-            font-weight: 500;
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        .card-body { padding: 16px; }
-        .card-body.flush { padding: 0; }
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body.flush {
+            padding: 0;
+        }
 
         /* Grid */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            gap: 20px;
         }
-
-        /* Activity Feed */
-        .feed { }
-
-        .feed-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-muted);
-            transition: background 0.1s;
-        }
-
-        .feed-item:last-child { border-bottom: none; }
-        .feed-item:hover { background: var(--bg-muted); }
-
-        .feed-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 12px;
-        }
-
-        .feed-icon.success { background: var(--green-subtle); color: var(--green); }
-        .feed-icon.warning { background: var(--orange-subtle); color: var(--orange); }
-        .feed-icon.error { background: var(--red-subtle); color: var(--red); }
-        .feed-icon.info { background: var(--accent-subtle); color: var(--accent); }
-
-        .feed-content { flex: 1; min-width: 0; }
-
-        .feed-text {
-            font-size: 13px;
-            color: var(--text-primary);
-            line-height: 1.4;
-        }
-
-        .feed-meta {
-            font-size: 11px;
-            color: var(--text-tertiary);
-            margin-top: 2px;
-        }
-
-        .feed-time {
-            font-size: 11px;
-            color: var(--text-tertiary);
-            white-space: nowrap;
-        }
-
-        /* Empty */
-        .empty {
-            text-align: center;
-            padding: 48px 24px;
-            color: var(--text-tertiary);
-        }
-
-        .empty-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 12px;
-            background: var(--bg-muted);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .empty-icon svg { width: 20px; height: 20px; opacity: 0.5; }
-
-        .empty-title {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 4px;
-        }
-
-        .empty-text { font-size: 13px; }
 
         /* Alert */
         .alert {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 13px;
+            gap: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
         }
 
         .alert-danger {
-            background: var(--red-subtle);
-            border: 1px solid rgba(248,81,73,0.2);
+            background: var(--red-dim);
+            border: 1px solid rgba(248,113,113,0.3);
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
             color: var(--red);
         }
 
-        .alert-warning {
-            background: var(--orange-subtle);
-            border: 1px solid rgba(210,153,34,0.2);
-            color: var(--orange);
+        .alert-text {
+            color: var(--text-2);
+            font-size: 13px;
+            margin-top: 2px;
         }
 
-        .alert svg { flex-shrink: 0; width: 16px; height: 16px; }
+        /* Activity */
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.1s;
+        }
 
-        .alert-content { flex: 1; }
-        .alert-title { font-weight: 500; }
-        .alert-text { opacity: 0.8; margin-top: 2px; }
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-item:hover {
+            background: var(--bg-2);
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .activity-icon.success { background: var(--green-dim); color: var(--green); }
+        .activity-icon.error { background: var(--red-dim); color: var(--red); }
+        .activity-icon.warning { background: var(--gold-dim); color: var(--gold); }
+
+        .activity-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .activity-text {
+            font-size: 14px;
+        }
+
+        .activity-meta {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-top: 2px;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: var(--text-3);
+        }
+
+        /* Actions Grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .action-btn {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: left;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-3);
+            border-color: var(--border-light);
+        }
+
+        .action-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .action-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .action-desc {
+            font-size: 12px;
+            color: var(--text-3);
+        }
+
+        /* Setup Banner */
+        .setup-banner {
+            background: var(--gold-dim);
+            border: 1px solid rgba(212,168,83,0.3);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .setup-banner h4 {
+            font-size: 14px;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .setup-banner p {
+            font-size: 13px;
+            color: var(--text-2);
+            margin-bottom: 12px;
+        }
+
+        /* Empty State */
+        .empty {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-3);
+        }
+
+        .empty-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-2);
+            margin-bottom: 4px;
+        }
+
+        .empty-text {
+            font-size: 13px;
+        }
 
         /* Forms */
-        .form-group { margin-bottom: 16px; }
+        .form-group {
+            margin-bottom: 20px;
+        }
 
         .form-label {
             display: block;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
+            color: var(--text-2);
+            margin-bottom: 8px;
         }
 
         .form-input {
             width: 100%;
-            height: 36px;
-            padding: 0 12px;
+            padding: 12px 14px;
             font-family: inherit;
-            font-size: 13px;
-            background: var(--bg-base);
-            border: 1px solid var(--border-default);
-            border-radius: 6px;
-            color: var(--text-primary);
+            font-size: 14px;
+            background: var(--bg-0);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-1);
             transition: all 0.15s;
         }
 
         .form-input:focus {
             outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-subtle);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-dim);
         }
 
-        .form-input::placeholder { color: var(--text-tertiary); }
+        .form-input::placeholder {
+            color: var(--text-3);
+        }
 
         textarea.form-input {
-            height: auto;
-            padding: 10px 12px;
+            min-height: 120px;
             resize: vertical;
-            min-height: 100px;
         }
 
         select.form-input {
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 12px center;
-            padding-right: 32px;
         }
 
         .form-hint {
-            font-size: 11px;
-            color: var(--text-tertiary);
+            font-size: 12px;
+            color: var(--text-3);
             margin-top: 6px;
         }
 
-        .form-hint a { color: var(--accent); }
-        .form-hint a:hover { text-decoration: underline; }
+        .form-hint a {
+            color: var(--gold);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: inline-flex;
+            background: var(--bg-0);
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-3);
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab:hover {
+            color: var(--text-2);
+        }
+
+        .tab.active {
+            background: var(--bg-2);
+            color: var(--text-1);
+        }
 
         /* Upload */
-        .upload-area {
-            border: 1px dashed var(--border-default);
-            border-radius: 8px;
-            padding: 32px;
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s;
         }
 
-        .upload-area:hover,
-        .upload-area.dragover {
-            border-color: var(--accent);
-            background: var(--accent-subtle);
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--gold);
+            background: var(--gold-dim);
         }
 
         .upload-icon {
-            width: 40px;
-            height: 40px;
-            margin: 0 auto 10px;
-            background: var(--bg-muted);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+            opacity: 0.5;
         }
 
-        .upload-icon svg { width: 18px; height: 18px; color: var(--text-tertiary); }
+        .upload-text {
+            font-size: 14px;
+            color: var(--text-2);
+        }
 
-        .upload-text { font-size: 13px; color: var(--text-secondary); }
-        .upload-hint { font-size: 11px; color: var(--text-tertiary); margin-top: 4px; }
+        .upload-hint {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-top: 4px;
+        }
 
         /* Media Grid */
         .media-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-            gap: 8px;
-            margin-top: 12px;
+            gap: 10px;
+            margin-top: 16px;
         }
 
         .media-thumb {
             aspect-ratio: 1;
-            background: var(--bg-muted);
-            border-radius: 6px;
+            background: var(--bg-2);
+            border-radius: 8px;
             overflow: hidden;
             position: relative;
         }
 
-        .media-thumb img, .media-thumb video {
+        .media-thumb img,
+        .media-thumb video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -549,283 +652,168 @@
 
         .media-remove {
             position: absolute;
-            top: 4px;
-            right: 4px;
-            width: 20px;
-            height: 20px;
-            background: rgba(0,0,0,0.6);
-            border-radius: 4px;
+            top: 6px;
+            right: 6px;
+            width: 24px;
+            height: 24px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 6px;
             border: none;
             color: #fff;
             cursor: pointer;
+            font-size: 16px;
             opacity: 0;
             transition: opacity 0.1s;
-            font-size: 14px;
-            line-height: 1;
         }
 
-        .media-thumb:hover .media-remove { opacity: 1; }
-
-        /* Tabs */
-        .tabs {
-            display: inline-flex;
-            background: var(--bg-muted);
-            border-radius: 6px;
-            padding: 3px;
-            gap: 2px;
-            margin-bottom: 16px;
+        .media-thumb:hover .media-remove {
+            opacity: 1;
         }
-
-        .tab {
-            padding: 6px 14px;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-tertiary);
-            background: transparent;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .tab:hover { color: var(--text-secondary); }
-        .tab.active { background: var(--bg-emphasis); color: var(--text-primary); }
 
         /* Script Output */
         .script-box {
-            background: var(--bg-base);
-            border: 1px solid var(--border-muted);
+            background: var(--bg-0);
+            border: 1px solid var(--border);
             border-radius: 8px;
             padding: 16px;
             font-family: 'SF Mono', 'Fira Code', monospace;
-            font-size: 12px;
+            font-size: 13px;
             line-height: 1.6;
-            color: var(--text-secondary);
+            color: var(--text-2);
             white-space: pre-wrap;
-            max-height: 350px;
+            max-height: 400px;
             overflow-y: auto;
         }
 
         /* Reviews */
         .review {
-            padding: 16px;
-            border-bottom: 1px solid var(--border-muted);
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .review:last-child { border-bottom: none; }
+        .review:last-child {
+            border-bottom: none;
+        }
 
         .review-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
+            gap: 12px;
+            margin-bottom: 10px;
         }
 
-        .review-author { font-size: 13px; font-weight: 500; }
+        .review-author {
+            font-weight: 600;
+        }
 
         .review-badge {
-            font-size: 10px;
-            font-weight: 500;
+            font-size: 11px;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
-            padding: 3px 7px;
+            padding: 4px 8px;
             border-radius: 4px;
-            background: var(--bg-muted);
-            color: var(--text-tertiary);
+            background: var(--bg-3);
+            color: var(--text-3);
         }
 
-        .review-badge.google { background: rgba(66,133,244,0.15); color: #4285f4; }
-        .review-badge.tripadvisor { background: rgba(0,175,135,0.15); color: #00af87; }
+        .review-badge.google {
+            background: rgba(66,133,244,0.2);
+            color: #4285f4;
+        }
+
+        .review-badge.tripadvisor {
+            background: rgba(0,175,135,0.2);
+            color: #00af87;
+        }
 
         .review-stars {
             display: flex;
-            gap: 1px;
+            gap: 2px;
             margin-left: auto;
         }
 
-        .review-stars svg {
-            width: 12px;
-            height: 12px;
-            fill: var(--accent);
+        .star {
+            color: var(--gold);
+            font-size: 14px;
         }
 
-        .review-stars svg.empty { fill: var(--bg-emphasis); }
+        .star.empty {
+            color: var(--bg-3);
+        }
 
         .review-text {
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.5;
+            font-size: 14px;
+            color: var(--text-2);
+            line-height: 1.6;
         }
 
         .review-response {
-            margin-top: 12px;
-            padding: 12px;
-            background: var(--bg-muted);
-            border-radius: 6px;
-            border-left: 2px solid var(--accent);
+            margin-top: 16px;
+            padding: 14px;
+            background: var(--bg-2);
+            border-radius: 8px;
+            border-left: 3px solid var(--gold);
         }
 
         .review-response-label {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 500;
-            color: var(--text-tertiary);
-            margin-bottom: 4px;
-        }
-
-        .review-response-text {
-            font-size: 13px;
-            color: var(--text-secondary);
+            color: var(--text-3);
+            margin-bottom: 6px;
         }
 
         .review-actions {
             display: flex;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 10px;
+            margin-top: 14px;
         }
 
         .review-status {
             margin-left: auto;
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
-            padding: 4px 8px;
-            border-radius: 4px;
+            padding: 5px 10px;
+            border-radius: 6px;
         }
 
-        .review-status.pending { background: var(--accent-subtle); color: var(--accent); }
-        .review-status.done { background: var(--green-subtle); color: var(--green); }
-        .review-status.flagged { background: var(--red-subtle); color: var(--red); }
+        .review-status.pending {
+            background: var(--gold-dim);
+            color: var(--gold);
+        }
 
-        /* Schedule List */
+        .review-status.done {
+            background: var(--green-dim);
+            color: var(--green);
+        }
+
+        .review-status.flagged {
+            background: var(--red-dim);
+            color: var(--red);
+        }
+
+        /* Schedule */
         .sched-item {
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-muted);
+            gap: 16px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .sched-item:last-child { border-bottom: none; }
+        .sched-item:last-child {
+            border-bottom: none;
+        }
 
         .sched-time {
             font-family: 'SF Mono', monospace;
-            font-size: 11px;
-            color: var(--text-tertiary);
-            width: 80px;
-            line-height: 1.3;
+            font-size: 12px;
+            color: var(--text-3);
+            width: 90px;
+            line-height: 1.4;
         }
 
         .sched-platform {
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            flex-shrink: 0;
-        }
-
-        .sched-platform.ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
-        .sched-platform.tt { background: #000; border: 1px solid #25f4ee; }
-
-        .sched-content { flex: 1; min-width: 0; }
-
-        .sched-title {
-            font-size: 13px;
-            font-weight: 450;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .sched-type {
-            font-size: 11px;
-            color: var(--text-tertiary);
-        }
-
-        /* Actions Grid */
-        .actions-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .action-card {
-            background: var(--bg-muted);
-            border: 1px solid var(--border-muted);
-            border-radius: 8px;
-            padding: 14px;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .action-card:hover {
-            background: var(--bg-emphasis);
-            border-color: var(--border-default);
-        }
-
-        .action-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--bg-emphasis);
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-
-        .action-icon svg { width: 16px; height: 16px; color: var(--text-secondary); }
-
-        .action-title { font-size: 13px; font-weight: 500; }
-        .action-desc { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
-
-        /* Setup Card */
-        .setup-card {
-            background: var(--accent-subtle);
-            border: 1px solid rgba(212,168,83,0.2);
-            border-radius: 8px;
-            padding: 16px;
-            margin-top: 16px;
-        }
-
-        .setup-title { font-size: 13px; font-weight: 500; color: var(--accent); }
-        .setup-text { font-size: 12px; color: var(--text-secondary); margin: 4px 0 12px; }
-
-        /* Settings Section */
-        .settings-section {
-            background: var(--bg-subtle);
-            border: 1px solid var(--border-muted);
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-        }
-
-        .settings-header {
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border-muted);
-        }
-
-        .settings-title { font-size: 13px; font-weight: 500; }
-        .settings-desc { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
-
-        .settings-body { padding: 16px; }
-
-        .platform-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            background: var(--bg-muted);
-            border-radius: 6px;
-            margin-bottom: 8px;
-        }
-
-        .platform-row:last-child { margin-bottom: 0; }
-
-        .platform-icon {
             width: 36px;
             height: 36px;
             border-radius: 8px;
@@ -835,427 +823,565 @@
             font-size: 16px;
         }
 
-        .platform-icon.ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
-        .platform-icon.tt { background: #000; border: 1px solid #25f4ee; }
-        .platform-icon.g { background: #4285f4; color: #fff; font-weight: 600; font-size: 14px; }
+        .sched-platform.ig {
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+        }
 
-        .platform-info { flex: 1; }
-        .platform-name { font-size: 13px; font-weight: 500; }
-        .platform-status { font-size: 11px; color: var(--text-tertiary); }
+        .sched-platform.tt {
+            background: #000;
+            border: 1px solid #25f4ee;
+        }
+
+        .sched-content {
+            flex: 1;
+        }
+
+        .sched-title {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .sched-type {
+            font-size: 12px;
+            color: var(--text-3);
+        }
+
+        /* Settings */
+        .settings-card {
+            background: var(--bg-1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .settings-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .settings-desc {
+            font-size: 13px;
+            color: var(--text-3);
+            margin-top: 2px;
+        }
+
+        .settings-body {
+            padding: 20px;
+        }
+
+        .platform-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            background: var(--bg-2);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .platform-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .platform-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .platform-icon.ig {
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+        }
+
+        .platform-icon.tt {
+            background: #000;
+            border: 1px solid #25f4ee;
+        }
+
+        .platform-icon.g {
+            background: #4285f4;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .platform-info {
+            flex: 1;
+        }
+
+        .platform-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .platform-status {
+            font-size: 12px;
+            color: var(--text-3);
+        }
 
         /* Toasts */
         .toast-container {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 24px;
+            right: 24px;
             z-index: 1000;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
         .toast {
-            background: var(--bg-muted);
-            border: 1px solid var(--border-default);
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 13px;
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 14px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            gap: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
             animation: toastIn 0.2s ease;
         }
 
-        .toast.success { border-color: var(--green); }
-        .toast.error { border-color: var(--red); }
-        .toast.warning { border-color: var(--orange); }
+        .toast.success { border-left: 3px solid var(--green); }
+        .toast.error { border-left: 3px solid var(--red); }
+        .toast.warning { border-left: 3px solid var(--orange); }
 
         @keyframes toastIn {
-            from { opacity: 0; transform: translateY(10px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Spinner */
         .spinner {
-            width: 14px;
-            height: 14px;
-            border: 2px solid var(--bg-emphasis);
-            border-top-color: var(--accent);
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--bg-3);
+            border-top-color: var(--gold);
             border-radius: 50%;
             animation: spin 0.7s linear infinite;
         }
 
-        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
 
         /* Responsive */
-        @media (max-width: 1024px) {
-            .metrics { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 1100px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
             .grid-2 { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 768px) {
-            .app { grid-template-columns: 1fr; }
             .sidebar { display: none; }
             .main { margin-left: 0; }
+            .content { padding: 20px; }
+            .stats { grid-template-columns: 1fr; }
         }
 
-        /* Utility */
         .hidden { display: none !important; }
-        .text-green { color: var(--green); }
-        .text-red { color: var(--red); }
-        .text-orange { color: var(--orange); }
     </style>
 </head>
 <body>
     <div class="app">
+        <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="sidebar-header">
-                <div class="logo-mark">M</div>
+            <div class="logo">
+                <div class="logo-icon">M</div>
                 <span class="logo-text">Mantraa</span>
             </div>
 
-            <nav class="sidebar-nav">
-                <div class="nav-group">
-                    <div class="nav-group-title">Menu</div>
-                    <div class="nav-link active" data-tab="dashboard">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <nav class="nav">
+                <div class="nav-section">
+                    <div class="nav-title">Menu</div>
+                    <div class="nav-item active" data-tab="dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                         Dashboard
                     </div>
-                    <div class="nav-link" data-tab="content">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15 10-4 4 6 6"/><path d="M20.188 10.174A6 6 0 0 0 9 12l-2.5 2.5"/><circle cx="4" cy="4" r="2"/><circle cx="20" cy="20" r="2"/></svg>
+                    <div class="nav-item" data-tab="content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
                         Content
                     </div>
-                    <div class="nav-link" data-tab="schedule">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <div class="nav-item" data-tab="schedule">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         Schedule
                     </div>
-                    <div class="nav-link" data-tab="reviews">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                    <div class="nav-item" data-tab="reviews">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                         Reviews
                         <span class="nav-badge hidden" id="review-badge">0</span>
                     </div>
                 </div>
 
-                <div class="nav-group">
-                    <div class="nav-group-title">System</div>
-                    <div class="nav-link" data-tab="settings">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <div class="nav-section">
+                    <div class="nav-title">System</div>
+                    <div class="nav-item" data-tab="settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                         Settings
                     </div>
                 </div>
             </nav>
 
             <div class="sidebar-footer">
-                <div class="status-row">
-                    <span class="status-dot" id="ai-dot"></span>
+                <div class="ai-status">
+                    <span class="ai-dot" id="ai-dot"></span>
                     <span id="ai-status">Connecting...</span>
                 </div>
             </div>
         </aside>
 
+        <!-- Main Content -->
         <main class="main">
-            <header class="topbar">
-                <span class="page-title" id="page-title">Dashboard</span>
-                <div class="topbar-actions">
-                    <button class="btn btn-secondary btn-sm" onclick="sync()">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <header class="header">
+                <span class="header-title" id="page-title">Dashboard</span>
+                <div class="header-actions">
+                    <button class="btn btn-dark" onclick="refresh()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                         Refresh
                     </button>
-                    <button class="btn btn-primary btn-sm" onclick="go('content')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                        New
+                    <button class="btn btn-gold" onclick="goTo('content')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        New Content
                     </button>
                 </div>
             </header>
 
-            <div class="content" id="content"></div>
+            <div class="content" id="content">
+                <!-- Content loads here -->
+            </div>
         </main>
     </div>
 
     <div class="toast-container" id="toasts"></div>
 
     <script>
-        let tab = 'dashboard';
-        let data = { settings: {}, reviews: [], posts: [], activity: [], media: [] };
+        // ===== STATE =====
+        let currentTab = 'dashboard';
+        let appData = {
+            settings: {},
+            reviews: [],
+            posts: [],
+            activity: [],
+            media: []
+        };
 
-        // API
-        async function api(path, opt = {}) {
+        // ===== API =====
+        async function api(endpoint, options = {}) {
             try {
-                const r = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...opt });
-                const d = await r.json();
-                if (d.error) throw new Error(d.error);
-                return d;
-            } catch (e) {
-                toast(e.message, 'error');
-                return { error: e.message };
+                const response = await fetch('/api' + endpoint, {
+                    headers: { 'Content-Type': 'application/json' },
+                    ...options
+                });
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+                return data;
+            } catch (error) {
+                console.error('API Error:', error);
+                showToast(error.message, 'error');
+                return { error: error.message };
             }
         }
 
-        // Toast
-        function toast(msg, type = 'success') {
-            const t = document.createElement('div');
-            t.className = `toast ${type}`;
-            t.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${type === 'error' ? '#f85149' : type === 'warning' ? '#d29922' : '#3fb950'}" stroke-width="2"><path d="${type === 'error' ? 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M15 9l-6 6M9 9l6 6' : type === 'warning' ? 'M12 2L2 22h20L12 2zM12 9v4M12 17h.01' : 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3'}"/></svg>${msg}`;
-            document.getElementById('toasts').appendChild(t);
-            setTimeout(() => t.remove(), 3500);
+        // ===== TOAST =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toasts');
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
         }
 
-        // Nav
-        document.querySelector('.sidebar-nav').onclick = e => {
-            const link = e.target.closest('.nav-link');
-            if (!link) return;
-            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
-            tab = link.dataset.tab;
-            render();
-        };
-
-        function go(t) {
-            document.querySelector(`[data-tab="${t}"]`)?.click();
-        }
-
-        // Time
-        function ago(d) {
-            const s = Math.floor((Date.now() - new Date(d)) / 1000);
-            if (s < 60) return 'now';
-            if (s < 3600) return Math.floor(s / 60) + 'm';
-            if (s < 86400) return Math.floor(s / 3600) + 'h';
-            return Math.floor(s / 86400) + 'd';
-        }
-
-        // Render
-        async function render() {
-            const c = document.getElementById('content');
-            document.getElementById('page-title').textContent = { dashboard: 'Dashboard', content: 'Content Studio', schedule: 'Schedule', reviews: 'Reviews', settings: 'Settings' }[tab];
+        // ===== NAVIGATION =====
+        document.querySelector('.nav').addEventListener('click', function(e) {
+            const item = e.target.closest('.nav-item');
+            if (!item) return;
             
-            if (tab === 'dashboard') await renderDash();
-            else if (tab === 'content') renderContent();
-            else if (tab === 'schedule') await renderSched();
-            else if (tab === 'reviews') await renderReviews();
-            else if (tab === 'settings') await renderSettings();
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+            currentTab = item.dataset.tab;
+            renderPage();
+        });
+
+        function goTo(tab) {
+            const item = document.querySelector('[data-tab="' + tab + '"]');
+            if (item) item.click();
         }
 
-        async function renderDash() {
-            const [act, rev, posts, cfg] = await Promise.all([
+        // ===== TIME HELPER =====
+        function timeAgo(dateStr) {
+            const seconds = Math.floor((Date.now() - new Date(dateStr)) / 1000);
+            if (seconds < 60) return 'now';
+            if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
+            if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
+            return Math.floor(seconds / 86400) + 'd ago';
+        }
+
+        // ===== RENDER =====
+        function renderPage() {
+            const titles = {
+                dashboard: 'Dashboard',
+                content: 'Content Studio',
+                schedule: 'Schedule',
+                reviews: 'Reviews',
+                settings: 'Settings'
+            };
+            document.getElementById('page-title').textContent = titles[currentTab] || 'Dashboard';
+
+            switch (currentTab) {
+                case 'dashboard': renderDashboard(); break;
+                case 'content': renderContent(); break;
+                case 'schedule': renderSchedule(); break;
+                case 'reviews': renderReviews(); break;
+                case 'settings': renderSettings(); break;
+            }
+        }
+
+        // ===== DASHBOARD =====
+        async function renderDashboard() {
+            const [actRes, revRes, postRes, setRes] = await Promise.all([
                 api('/activity?limit=6'),
                 api('/reviews?responded=false'),
                 api('/posts?status=scheduled'),
                 api('/settings')
             ]);
 
-            data.activity = act.activities || [];
-            data.reviews = rev.reviews || [];
-            data.posts = posts.posts || [];
-            data.settings = cfg;
+            appData.activity = actRes.activities || [];
+            appData.reviews = revRes.reviews || [];
+            appData.posts = postRes.posts || [];
+            appData.settings = setRes;
 
-            const neg = data.reviews.filter(r => r.rating < 4);
-            const pos = data.reviews.filter(r => r.rating >= 4);
+            const negative = appData.reviews.filter(r => r.rating < 4);
+            const positive = appData.reviews.filter(r => r.rating >= 4);
 
+            // Update badge
             const badge = document.getElementById('review-badge');
-            badge.textContent = neg.length;
-            badge.classList.toggle('hidden', neg.length === 0);
+            if (negative.length > 0) {
+                badge.textContent = negative.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
 
-            document.getElementById('content').innerHTML = `
-                ${neg.length ? `<div class="alert alert-danger">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 22h20L12 2zM12 9v4M12 17h.01"/></svg>
-                    <div class="alert-content">
-                        <div class="alert-title">${neg.length} review${neg.length > 1 ? 's' : ''} need attention</div>
-                        <div class="alert-text">Negative reviews require personal response</div>
-                    </div>
-                    <button class="btn btn-sm btn-secondary" onclick="go('reviews')">View</button>
-                </div>` : ''}
+            let html = '';
 
-                <div class="metrics">
-                    <div class="metric">
-                        <div class="metric-label">Scheduled</div>
-                        <div class="metric-value">${data.posts.length}</div>
-                        <div class="metric-change neutral">posts queued</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Positive Reviews</div>
-                        <div class="metric-value">${pos.length}</div>
-                        <div class="metric-change positive">ready to respond</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">Need Attention</div>
-                        <div class="metric-value ${neg.length ? 'text-red' : ''}">${neg.length}</div>
-                        <div class="metric-change ${neg.length ? 'negative' : 'positive'}">${neg.length ? 'action required' : 'all clear'}</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-label">AI Actions</div>
-                        <div class="metric-value">${data.activity.length}</div>
-                        <div class="metric-change neutral">today</div>
-                    </div>
-                </div>
+            // Alert for negative reviews
+            if (negative.length > 0) {
+                html += '<div class="alert alert-danger">';
+                html += '<span style="font-size:24px">⚠️</span>';
+                html += '<div class="alert-content">';
+                html += '<div class="alert-title">' + negative.length + ' review' + (negative.length > 1 ? 's' : '') + ' need attention</div>';
+                html += '<div class="alert-text">Negative reviews require personal response</div>';
+                html += '</div>';
+                html += '<button class="btn btn-dark" onclick="goTo(\'reviews\')">View Reviews</button>';
+                html += '</div>';
+            }
 
-                <div class="grid-2">
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Activity</span>
-                        </div>
-                        <div class="card-body flush">
-                            ${data.activity.length ? `<div class="feed">${data.activity.map(a => `
-                                <div class="feed-item">
-                                    <div class="feed-icon ${a.status === 'success' ? 'success' : a.status === 'error' ? 'error' : 'warning'}">${a.status === 'success' ? '✓' : a.status === 'error' ? '✗' : '!'}</div>
-                                    <div class="feed-content">
-                                        <div class="feed-text">${a.action}</div>
-                                        ${a.details ? `<div class="feed-meta">${a.details}</div>` : ''}
-                                    </div>
-                                    <div class="feed-time">${ago(a.created_at)}</div>
-                                </div>
-                            `).join('')}</div>` : `
-                                <div class="empty">
-                                    <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></div>
-                                    <div class="empty-title">No activity yet</div>
-                                    <div class="empty-text">Generate content to see activity here</div>
-                                </div>
-                            `}
-                        </div>
-                    </div>
+            // Stats
+            html += '<div class="stats">';
+            html += '<div class="stat"><div class="stat-label">Scheduled Posts</div><div class="stat-value">' + appData.posts.length + '</div><div class="stat-hint">posts queued</div></div>';
+            html += '<div class="stat"><div class="stat-label">Positive Reviews</div><div class="stat-value">' + positive.length + '</div><div class="stat-hint green">ready to respond</div></div>';
+            html += '<div class="stat"><div class="stat-label">Need Attention</div><div class="stat-value" style="color:' + (negative.length > 0 ? 'var(--red)' : 'inherit') + '">' + negative.length + '</div><div class="stat-hint ' + (negative.length > 0 ? 'red' : 'green') + '">' + (negative.length > 0 ? 'action required' : 'all clear') + '</div></div>';
+            html += '<div class="stat"><div class="stat-label">AI Actions</div><div class="stat-value">' + appData.activity.length + '</div><div class="stat-hint">today</div></div>';
+            html += '</div>';
 
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Quick Actions</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="actions-grid">
-                                <div class="action-card" onclick="go('content')">
-                                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
-                                    <div class="action-title">Create Script</div>
-                                    <div class="action-desc">AI-powered content</div>
-                                </div>
-                                <div class="action-card" onclick="go('reviews')">
-                                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
-                                    <div class="action-title">View Reviews</div>
-                                    <div class="action-desc">${pos.length + neg.length} pending</div>
-                                </div>
-                                <div class="action-card" onclick="go('schedule')">
-                                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-                                    <div class="action-title">Schedule</div>
-                                    <div class="action-desc">${data.posts.length} queued</div>
-                                </div>
-                                <div class="action-card" onclick="addTest()">
-                                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-                                    <div class="action-title">Test Review</div>
-                                    <div class="action-desc">Add sample data</div>
-                                </div>
-                            </div>
-                            ${!data.settings.claude_api_key ? `
-                                <div class="setup-card">
-                                    <div class="setup-title">Setup Required</div>
-                                    <div class="setup-text">Add your Claude API key to enable AI features.</div>
-                                    <button class="btn btn-primary btn-sm" onclick="go('settings')">Go to Settings</button>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                </div>
-            `;
+            // Two columns
+            html += '<div class="grid-2">';
+
+            // Activity card
+            html += '<div class="card">';
+            html += '<div class="card-header"><span class="card-title">Recent Activity</span></div>';
+            html += '<div class="card-body flush">';
+            if (appData.activity.length === 0) {
+                html += '<div class="empty"><div class="empty-icon">📭</div><div class="empty-title">No activity yet</div><div class="empty-text">Generate content to see activity here</div></div>';
+            } else {
+                appData.activity.forEach(function(a) {
+                    const iconClass = a.status === 'success' ? 'success' : (a.status === 'error' ? 'error' : 'warning');
+                    const iconText = a.status === 'success' ? '✓' : (a.status === 'error' ? '✗' : '!');
+                    html += '<div class="activity-item">';
+                    html += '<div class="activity-icon ' + iconClass + '">' + iconText + '</div>';
+                    html += '<div class="activity-content"><div class="activity-text">' + a.action + '</div>';
+                    if (a.details) html += '<div class="activity-meta">' + a.details + '</div>';
+                    html += '</div>';
+                    html += '<div class="activity-time">' + timeAgo(a.created_at) + '</div>';
+                    html += '</div>';
+                });
+            }
+            html += '</div></div>';
+
+            // Quick actions card
+            html += '<div class="card">';
+            html += '<div class="card-header"><span class="card-title">Quick Actions</span></div>';
+            html += '<div class="card-body">';
+            html += '<div class="actions-grid">';
+            html += '<div class="action-btn" onclick="goTo(\'content\')"><div class="action-icon">🎬</div><div class="action-title">Create Script</div><div class="action-desc">AI-powered content</div></div>';
+            html += '<div class="action-btn" onclick="goTo(\'reviews\')"><div class="action-icon">💬</div><div class="action-title">View Reviews</div><div class="action-desc">' + (positive.length + negative.length) + ' pending</div></div>';
+            html += '<div class="action-btn" onclick="goTo(\'schedule\')"><div class="action-icon">📅</div><div class="action-title">Schedule</div><div class="action-desc">' + appData.posts.length + ' queued</div></div>';
+            html += '<div class="action-btn" onclick="addTestReview()"><div class="action-icon">🧪</div><div class="action-title">Test Review</div><div class="action-desc">Add sample data</div></div>';
+            html += '</div>';
+
+            // Setup banner if no API key
+            if (!appData.settings.claude_api_key) {
+                html += '<div class="setup-banner">';
+                html += '<h4>⚡ Setup Required</h4>';
+                html += '<p>Add your Claude API key to enable AI features.</p>';
+                html += '<button class="btn btn-gold" onclick="goTo(\'settings\')">Go to Settings</button>';
+                html += '</div>';
+            }
+
+            html += '</div></div>';
+            html += '</div>';
+
+            document.getElementById('content').innerHTML = html;
         }
+
+        // ===== CONTENT STUDIO =====
+        let contentType = 'reel';
 
         function renderContent() {
-            document.getElementById('content').innerHTML = `
-                <div class="grid-2">
-                    <div class="card">
-                        <div class="card-header"><span class="card-title">Create</span></div>
-                        <div class="card-body">
-                            <div class="tabs">
-                                <button class="tab active" onclick="setType('reel', this)">Reel</button>
-                                <button class="tab" onclick="setType('post', this)">Post</button>
-                                <button class="tab" onclick="setType('story', this)">Story</button>
-                            </div>
+            let html = '<div class="grid-2">';
 
-                            <div class="form-group">
-                                <label class="form-label">Media</label>
-                                <div class="upload-area" id="upload" onclick="document.getElementById('files').click()">
-                                    <div class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
-                                    <div class="upload-text">Drop files or click to upload</div>
-                                    <div class="upload-hint">JPG, PNG, MP4 up to 50MB</div>
-                                </div>
-                                <input type="file" id="files" accept="image/*,video/*" multiple hidden onchange="addFiles(this.files)">
-                                <div class="media-grid" id="thumbs"></div>
-                            </div>
+            // Create card
+            html += '<div class="card">';
+            html += '<div class="card-header"><span class="card-title">Create Content</span></div>';
+            html += '<div class="card-body">';
 
-                            <div class="form-group">
-                                <label class="form-label">Topic (optional)</label>
-                                <input type="text" class="form-input" id="topic" placeholder="Weekend brunch, new dish, etc.">
-                            </div>
+            // Tabs
+            html += '<div class="tabs">';
+            html += '<button class="tab active" onclick="setContentType(\'reel\', this)">Reel</button>';
+            html += '<button class="tab" onclick="setContentType(\'post\', this)">Post</button>';
+            html += '<button class="tab" onclick="setContentType(\'story\', this)">Story</button>';
+            html += '</div>';
 
-                            <div class="form-group">
-                                <label class="form-label">Tone</label>
-                                <select class="form-input" id="tone">
-                                    <option value="casual">Casual & Friendly</option>
-                                    <option value="professional">Professional</option>
-                                    <option value="excited">Excited & Energetic</option>
-                                    <option value="elegant">Elegant & Sophisticated</option>
-                                </select>
-                            </div>
+            // Upload
+            html += '<div class="form-group">';
+            html += '<label class="form-label">Media</label>';
+            html += '<div class="upload-zone" id="upload-zone" onclick="document.getElementById(\'file-input\').click()">';
+            html += '<div class="upload-icon">📁</div>';
+            html += '<div class="upload-text">Drop files or click to upload</div>';
+            html += '<div class="upload-hint">JPG, PNG, MP4 up to 50MB</div>';
+            html += '</div>';
+            html += '<input type="file" id="file-input" accept="image/*,video/*" multiple style="display:none" onchange="handleFileUpload(this.files)">';
+            html += '<div class="media-grid" id="media-preview"></div>';
+            html += '</div>';
 
-                            <button class="btn btn-primary" style="width:100%" id="genBtn" onclick="generate()">Generate with AI</button>
-                        </div>
-                    </div>
+            // Topic
+            html += '<div class="form-group">';
+            html += '<label class="form-label">Topic (optional)</label>';
+            html += '<input type="text" class="form-input" id="topic-input" placeholder="Weekend brunch, new dish, etc.">';
+            html += '</div>';
 
-                    <div class="card">
-                        <div class="card-header">
-                            <span class="card-title">Preview</span>
-                            <button class="btn btn-ghost btn-sm" onclick="copyScript()">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                                Copy
-                            </button>
-                        </div>
-                        <div class="card-body" id="preview">
-                            <div class="empty">
-                                <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-                                <div class="empty-title">No content yet</div>
-                                <div class="empty-text">Upload media and generate a script</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
+            // Tone
+            html += '<div class="form-group">';
+            html += '<label class="form-label">Tone</label>';
+            html += '<select class="form-input" id="tone-select">';
+            html += '<option value="casual">Casual & Friendly</option>';
+            html += '<option value="professional">Professional</option>';
+            html += '<option value="excited">Excited & Energetic</option>';
+            html += '<option value="elegant">Elegant & Sophisticated</option>';
+            html += '</select>';
+            html += '</div>';
 
-            const up = document.getElementById('upload');
-            up.ondragover = e => { e.preventDefault(); up.classList.add('dragover'); };
-            up.ondragleave = () => up.classList.remove('dragover');
-            up.ondrop = e => { e.preventDefault(); up.classList.remove('dragover'); addFiles(e.dataTransfer.files); };
-        }
+            // Generate button
+            html += '<button class="btn btn-gold" style="width:100%" id="generate-btn" onclick="generateScript()">Generate with AI</button>';
 
-        let ctype = 'reel';
-        function setType(t, el) {
-            ctype = t;
-            document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-        }
+            html += '</div></div>';
 
-        function addFiles(files) {
-            Array.from(files).forEach(f => {
-                const r = new FileReader();
-                r.onload = e => { data.media.push({ file: f, url: e.target.result, type: f.type }); renderThumbs(); };
-                r.readAsDataURL(f);
+            // Preview card
+            html += '<div class="card">';
+            html += '<div class="card-header">';
+            html += '<span class="card-title">Preview</span>';
+            html += '<button class="btn btn-ghost" onclick="copyScript()">📋 Copy</button>';
+            html += '</div>';
+            html += '<div class="card-body" id="preview-area">';
+            html += '<div class="empty"><div class="empty-icon">📝</div><div class="empty-title">No content yet</div><div class="empty-text">Upload media and generate a script</div></div>';
+            html += '</div></div>';
+
+            html += '</div>';
+
+            document.getElementById('content').innerHTML = html;
+
+            // Setup drag and drop
+            const zone = document.getElementById('upload-zone');
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                zone.classList.add('dragover');
+            });
+            zone.addEventListener('dragleave', function() {
+                zone.classList.remove('dragover');
+            });
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                zone.classList.remove('dragover');
+                handleFileUpload(e.dataTransfer.files);
             });
         }
 
-        function renderThumbs() {
-            document.getElementById('thumbs').innerHTML = data.media.map((m, i) => `
-                <div class="media-thumb">
-                    ${m.type.startsWith('video') ? `<video src="${m.url}"></video>` : `<img src="${m.url}">`}
-                    <button class="media-remove" onclick="data.media.splice(${i},1);renderThumbs()">×</button>
-                </div>
-            `).join('');
+        function setContentType(type, btn) {
+            contentType = type;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
         }
 
-        async function generate() {
-            const btn = document.getElementById('genBtn');
+        function handleFileUpload(files) {
+            Array.from(files).forEach(function(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appData.media.push({
+                        file: file,
+                        url: e.target.result,
+                        type: file.type
+                    });
+                    renderMediaPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderMediaPreview() {
+            const preview = document.getElementById('media-preview');
+            let html = '';
+            appData.media.forEach(function(m, i) {
+                html += '<div class="media-thumb">';
+                if (m.type.startsWith('video')) {
+                    html += '<video src="' + m.url + '"></video>';
+                } else {
+                    html += '<img src="' + m.url + '">';
+                }
+                html += '<button class="media-remove" onclick="removeMedia(' + i + ')">×</button>';
+                html += '</div>';
+            });
+            preview.innerHTML = html;
+        }
+
+        function removeMedia(index) {
+            appData.media.splice(index, 1);
+            renderMediaPreview();
+        }
+
+        async function generateScript() {
+            const btn = document.getElementById('generate-btn');
+            const topic = document.getElementById('topic-input').value;
+            const tone = document.getElementById('tone-select').value;
+
             btn.disabled = true;
             btn.innerHTML = '<div class="spinner"></div> Generating...';
 
-            const res = await api('/generate-script', {
+            const result = await api('/generate-script', {
                 method: 'POST',
                 body: JSON.stringify({
-                    content_type: ctype,
-                    topic: document.getElementById('topic').value || 'delicious food at The Mantraa Barcelona',
-                    tone: document.getElementById('tone').value,
+                    content_type: contentType,
+                    topic: topic || 'delicious food at The Mantraa Barcelona',
+                    tone: tone,
                     platform: 'instagram'
                 })
             });
@@ -1263,260 +1389,290 @@
             btn.disabled = false;
             btn.textContent = 'Generate with AI';
 
-            if (res.script) {
-                document.getElementById('preview').innerHTML = `
-                    <div class="script-box">${res.script}</div>
-                    <div style="display:flex;gap:8px;margin-top:14px">
-                        <button class="btn btn-primary btn-sm" onclick="go('schedule')">Schedule</button>
-                        <button class="btn btn-secondary btn-sm" onclick="generate()">Regenerate</button>
-                    </div>
-                `;
-                toast('Script generated');
+            if (result.script) {
+                let previewHtml = '<div class="script-box">' + result.script + '</div>';
+                previewHtml += '<div style="display:flex;gap:10px;margin-top:16px">';
+                previewHtml += '<button class="btn btn-gold" onclick="goTo(\'schedule\')">Schedule Post</button>';
+                previewHtml += '<button class="btn btn-dark" onclick="generateScript()">Regenerate</button>';
+                previewHtml += '</div>';
+                document.getElementById('preview-area').innerHTML = previewHtml;
+                showToast('Script generated successfully');
             }
         }
 
         function copyScript() {
-            const s = document.querySelector('.script-box');
-            if (s) { navigator.clipboard.writeText(s.textContent); toast('Copied'); }
-        }
-
-        async function renderSched() {
-            const { posts } = await api('/posts');
-            data.posts = posts || [];
-
-            document.getElementById('content').innerHTML = `
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Scheduled Posts</span>
-                        <button class="btn btn-primary btn-sm" onclick="go('content')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 5v14M5 12h14"/></svg>
-                            New
-                        </button>
-                    </div>
-                    <div class="card-body flush">
-                        ${data.posts.length ? data.posts.map(p => `
-                            <div class="sched-item">
-                                <div class="sched-time">${new Date(p.scheduled_time).toLocaleDateString('en', { month: 'short', day: 'numeric' })}<br>${new Date(p.scheduled_time).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}</div>
-                                <div class="sched-platform ${p.platform === 'instagram' ? 'ig' : 'tt'}">${p.platform === 'instagram' ? '📷' : '🎵'}</div>
-                                <div class="sched-content">
-                                    <div class="sched-title">${(p.caption || 'Untitled').slice(0, 50)}...</div>
-                                    <div class="sched-type">${p.content_type}</div>
-                                </div>
-                                <button class="btn btn-ghost btn-sm" onclick="delPost(${p.id})">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                                </button>
-                            </div>
-                        `).join('') : `
-                            <div class="empty">
-                                <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-                                <div class="empty-title">No scheduled posts</div>
-                                <div class="empty-text">Create content and schedule it</div>
-                            </div>
-                        `}
-                    </div>
-                </div>
-            `;
-        }
-
-        async function delPost(id) {
-            await api(`/posts/${id}`, { method: 'DELETE' });
-            toast('Deleted');
-            renderSched();
-        }
-
-        async function renderReviews() {
-            const { reviews } = await api('/reviews');
-            data.reviews = reviews || [];
-            const neg = data.reviews.filter(r => r.rating < 4 && !r.response);
-
-            document.getElementById('content').innerHTML = `
-                ${neg.length ? `<div class="alert alert-warning">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 22h20L12 2zM12 9v4M12 17h.01"/></svg>
-                    <div class="alert-content">
-                        <div class="alert-title">${neg.length} negative review${neg.length > 1 ? 's' : ''}</div>
-                        <div class="alert-text">Handle these personally, not with auto-response</div>
-                    </div>
-                </div>` : ''}
-
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">All Reviews (${data.reviews.length})</span>
-                        <div style="display:flex;gap:8px">
-                            <button class="btn btn-secondary btn-sm" onclick="autoAll()">Auto-respond Positive</button>
-                            <button class="btn btn-ghost btn-sm" onclick="addTest()">Add Test</button>
-                        </div>
-                    </div>
-                    <div class="card-body flush">
-                        ${data.reviews.length ? data.reviews.map(r => `
-                            <div class="review">
-                                <div class="review-header">
-                                    <span class="review-author">${r.author_name}</span>
-                                    <span class="review-badge ${r.platform}">${r.platform}</span>
-                                    <div class="review-stars">
-                                        ${[1,2,3,4,5].map(i => `<svg viewBox="0 0 24 24" class="${i > r.rating ? 'empty' : ''}"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`).join('')}
-                                    </div>
-                                    <span class="review-status ${r.response ? 'done' : r.rating < 4 ? 'flagged' : 'pending'}">${r.response ? 'Responded' : r.rating < 4 ? 'Needs Attention' : 'Pending'}</span>
-                                </div>
-                                <div class="review-text">${r.text}</div>
-                                ${r.response ? `
-                                    <div class="review-response">
-                                        <div class="review-response-label">Your response</div>
-                                        <div class="review-response-text">${r.response}</div>
-                                    </div>
-                                ` : `
-                                    <div class="review-actions">
-                                        ${r.rating >= 4 ? `<button class="btn btn-primary btn-sm" onclick="respond(${r.id})">Generate Response</button>` : `<button class="btn btn-secondary btn-sm">Flag for Manual Response</button>`}
-                                    </div>
-                                `}
-                            </div>
-                        `).join('') : `
-                            <div class="empty">
-                                <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
-                                <div class="empty-title">No reviews yet</div>
-                                <div class="empty-text">Reviews from Google and TripAdvisor will appear here</div>
-                            </div>
-                        `}
-                    </div>
-                </div>
-            `;
-        }
-
-        async function respond(id) {
-            toast('Generating...', 'warning');
-            const res = await api(`/reviews/${id}/respond`, { method: 'POST' });
-            if (res.response) { toast('Response generated'); renderReviews(); }
-        }
-
-        async function autoAll() {
-            const pos = data.reviews.filter(r => r.rating >= 4 && !r.response);
-            if (!pos.length) { toast('No positive reviews to respond to', 'warning'); return; }
-            toast(`Responding to ${pos.length} reviews...`, 'warning');
-            for (const r of pos) await api(`/reviews/${r.id}/respond`, { method: 'POST' });
-            toast(`Responded to ${pos.length} reviews`);
-            renderReviews();
-        }
-
-        async function addTest() {
-            const names = ['Maria G.', 'John D.', 'Sophie L.', 'Carlos M.', 'Emma W.'];
-            const good = ['Amazing food! The butter chicken was incredible.', 'Best Indian in Barcelona. Highly recommend!', 'Wonderful dinner, will definitely come back.', 'Fantastic experience, friendly staff!'];
-            const bad = ['Service was slow, food arrived cold.', 'Overpriced for the portion size.'];
-            const isGood = Math.random() > 0.3;
-
-            await api('/reviews', {
-                method: 'POST',
-                body: JSON.stringify({
-                    platform: Math.random() > 0.5 ? 'google' : 'tripadvisor',
-                    author_name: names[Math.floor(Math.random() * names.length)],
-                    rating: isGood ? 4 + Math.floor(Math.random() * 2) : 1 + Math.floor(Math.random() * 2),
-                    text: isGood ? good[Math.floor(Math.random() * good.length)] : bad[Math.floor(Math.random() * bad.length)]
-                })
-            });
-            toast('Test review added');
-            if (tab === 'reviews') renderReviews();
-            else if (tab === 'dashboard') renderDash();
-        }
-
-        async function renderSettings() {
-            const cfg = await api('/settings');
-            data.settings = cfg;
-
-            document.getElementById('content').innerHTML = `
-                <div style="max-width:560px">
-                    <div class="settings-section">
-                        <div class="settings-header">
-                            <div class="settings-title">AI Configuration</div>
-                            <div class="settings-desc">Connect Claude to enable AI features</div>
-                        </div>
-                        <div class="settings-body">
-                            <div class="form-group">
-                                <label class="form-label">Claude API Key</label>
-                                <input type="password" class="form-input" id="key" value="${cfg.claude_api_key || ''}" placeholder="sk-ant-...">
-                                <div class="form-hint">Get your key from <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a></div>
-                            </div>
-                            <button class="btn btn-primary" onclick="saveKey()">Save</button>
-                        </div>
-                    </div>
-
-                    <div class="settings-section">
-                        <div class="settings-header">
-                            <div class="settings-title">Notifications</div>
-                            <div class="settings-desc">Get alerts for negative reviews</div>
-                        </div>
-                        <div class="settings-body">
-                            <div class="form-group">
-                                <label class="form-label">Email for Alerts</label>
-                                <input type="email" class="form-input" id="email" value="${cfg.notification_email || ''}" placeholder="you@example.com">
-                            </div>
-                            <button class="btn btn-primary" onclick="saveEmail()">Save</button>
-                        </div>
-                    </div>
-
-                    <div class="settings-section">
-                        <div class="settings-header">
-                            <div class="settings-title">Connected Platforms</div>
-                            <div class="settings-desc">Social media integrations</div>
-                        </div>
-                        <div class="settings-body">
-                            <div class="platform-row">
-                                <div class="platform-icon ig">📷</div>
-                                <div class="platform-info">
-                                    <div class="platform-name">Instagram</div>
-                                    <div class="platform-status">Coming soon</div>
-                                </div>
-                            </div>
-                            <div class="platform-row">
-                                <div class="platform-icon tt">🎵</div>
-                                <div class="platform-info">
-                                    <div class="platform-name">TikTok</div>
-                                    <div class="platform-status">Coming soon</div>
-                                </div>
-                            </div>
-                            <div class="platform-row">
-                                <div class="platform-icon g">G</div>
-                                <div class="platform-info">
-                                    <div class="platform-name">Google Business</div>
-                                    <div class="platform-status">Coming soon</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        async function saveKey() {
-            await api('/settings', { method: 'POST', body: JSON.stringify({ claude_api_key: document.getElementById('key').value }) });
-            toast('Saved');
-            checkAI();
-        }
-
-        async function saveEmail() {
-            await api('/settings', { method: 'POST', body: JSON.stringify({ notification_email: document.getElementById('email').value }) });
-            toast('Saved');
-        }
-
-        async function checkAI() {
-            const cfg = await api('/settings');
-            const dot = document.getElementById('ai-dot');
-            const txt = document.getElementById('ai-status');
-            if (cfg.claude_api_key) {
-                dot.classList.add('online');
-                txt.textContent = 'AI Ready';
-            } else {
-                dot.classList.remove('online');
-                txt.textContent = 'API key required';
+            const scriptBox = document.querySelector('.script-box');
+            if (scriptBox) {
+                navigator.clipboard.writeText(scriptBox.textContent);
+                showToast('Copied to clipboard');
             }
         }
 
-        async function sync() {
-            toast('Syncing...', 'warning');
-            await render();
-            toast('Synced');
+        // ===== SCHEDULE =====
+        async function renderSchedule() {
+            const result = await api('/posts');
+            appData.posts = result.posts || [];
+
+            let html = '<div class="card">';
+            html += '<div class="card-header">';
+            html += '<span class="card-title">Scheduled Posts</span>';
+            html += '<button class="btn btn-gold" onclick="goTo(\'content\')">+ New Post</button>';
+            html += '</div>';
+            html += '<div class="card-body flush">';
+
+            if (appData.posts.length === 0) {
+                html += '<div class="empty"><div class="empty-icon">📅</div><div class="empty-title">No scheduled posts</div><div class="empty-text">Create content and schedule it</div></div>';
+            } else {
+                appData.posts.forEach(function(post) {
+                    const date = new Date(post.scheduled_time);
+                    html += '<div class="sched-item">';
+                    html += '<div class="sched-time">' + date.toLocaleDateString('en', {month:'short',day:'numeric'}) + '<br>' + date.toLocaleTimeString('en', {hour:'2-digit',minute:'2-digit'}) + '</div>';
+                    html += '<div class="sched-platform ' + (post.platform === 'instagram' ? 'ig' : 'tt') + '">' + (post.platform === 'instagram' ? '📷' : '🎵') + '</div>';
+                    html += '<div class="sched-content">';
+                    html += '<div class="sched-title">' + ((post.caption || 'Untitled').slice(0, 50)) + '...</div>';
+                    html += '<div class="sched-type">' + post.content_type + '</div>';
+                    html += '</div>';
+                    html += '<button class="btn btn-ghost" onclick="deletePost(' + post.id + ')">🗑️</button>';
+                    html += '</div>';
+                });
+            }
+
+            html += '</div></div>';
+            document.getElementById('content').innerHTML = html;
         }
 
-        // Init
-        checkAI();
-        render();
+        async function deletePost(id) {
+            await api('/posts/' + id, { method: 'DELETE' });
+            showToast('Post deleted');
+            renderSchedule();
+        }
+
+        // ===== REVIEWS =====
+        async function renderReviews() {
+            const result = await api('/reviews');
+            appData.reviews = result.reviews || [];
+
+            const negative = appData.reviews.filter(r => r.rating < 4 && !r.response);
+
+            let html = '';
+
+            if (negative.length > 0) {
+                html += '<div class="alert alert-danger" style="background:var(--gold-dim);border-color:rgba(212,168,83,0.3)">';
+                html += '<span style="font-size:24px">⚠️</span>';
+                html += '<div class="alert-content">';
+                html += '<div class="alert-title" style="color:var(--gold)">' + negative.length + ' negative review' + (negative.length > 1 ? 's' : '') + '</div>';
+                html += '<div class="alert-text">Handle these personally, not with auto-response</div>';
+                html += '</div>';
+                html += '</div>';
+            }
+
+            html += '<div class="card">';
+            html += '<div class="card-header">';
+            html += '<span class="card-title">All Reviews (' + appData.reviews.length + ')</span>';
+            html += '<div style="display:flex;gap:10px">';
+            html += '<button class="btn btn-dark" onclick="autoRespondAll()">Auto-respond Positive</button>';
+            html += '<button class="btn btn-ghost" onclick="addTestReview()">Add Test</button>';
+            html += '</div>';
+            html += '</div>';
+            html += '<div class="card-body flush">';
+
+            if (appData.reviews.length === 0) {
+                html += '<div class="empty"><div class="empty-icon">💬</div><div class="empty-title">No reviews yet</div><div class="empty-text">Reviews from Google and TripAdvisor will appear here</div></div>';
+            } else {
+                appData.reviews.forEach(function(review) {
+                    html += '<div class="review">';
+                    html += '<div class="review-header">';
+                    html += '<span class="review-author">' + review.author_name + '</span>';
+                    html += '<span class="review-badge ' + review.platform + '">' + review.platform + '</span>';
+                    html += '<div class="review-stars">';
+                    for (let i = 1; i <= 5; i++) {
+                        html += '<span class="star ' + (i > review.rating ? 'empty' : '') + '">★</span>';
+                    }
+                    html += '</div>';
+                    
+                    const statusClass = review.response ? 'done' : (review.rating < 4 ? 'flagged' : 'pending');
+                    const statusText = review.response ? 'Responded' : (review.rating < 4 ? 'Needs Attention' : 'Pending');
+                    html += '<span class="review-status ' + statusClass + '">' + statusText + '</span>';
+                    html += '</div>';
+
+                    html += '<div class="review-text">' + review.text + '</div>';
+
+                    if (review.response) {
+                        html += '<div class="review-response">';
+                        html += '<div class="review-response-label">Your response</div>';
+                        html += '<div>' + review.response + '</div>';
+                        html += '</div>';
+                    } else {
+                        html += '<div class="review-actions">';
+                        if (review.rating >= 4) {
+                            html += '<button class="btn btn-gold" onclick="respondToReview(' + review.id + ')">Generate Response</button>';
+                        } else {
+                            html += '<button class="btn btn-dark">Flag for Manual Response</button>';
+                        }
+                        html += '</div>';
+                    }
+
+                    html += '</div>';
+                });
+            }
+
+            html += '</div></div>';
+            document.getElementById('content').innerHTML = html;
+        }
+
+        async function respondToReview(id) {
+            showToast('Generating response...', 'warning');
+            const result = await api('/reviews/' + id + '/respond', { method: 'POST' });
+            if (result.response) {
+                showToast('Response generated');
+                renderReviews();
+            }
+        }
+
+        async function autoRespondAll() {
+            const positive = appData.reviews.filter(r => r.rating >= 4 && !r.response);
+            if (positive.length === 0) {
+                showToast('No positive reviews to respond to', 'warning');
+                return;
+            }
+            showToast('Responding to ' + positive.length + ' reviews...', 'warning');
+            for (const review of positive) {
+                await api('/reviews/' + review.id + '/respond', { method: 'POST' });
+            }
+            showToast('Responded to ' + positive.length + ' reviews');
+            renderReviews();
+        }
+
+        async function addTestReview() {
+            const platforms = ['google', 'tripadvisor'];
+            const names = ['Maria G.', 'John D.', 'Sophie L.', 'Carlos M.', 'Emma W.'];
+            const goodTexts = [
+                'Amazing food! The butter chicken was incredible.',
+                'Best Indian restaurant in Barcelona. Highly recommend!',
+                'Wonderful dinner, will definitely come back.',
+                'Fantastic experience, friendly staff!'
+            ];
+            const badTexts = [
+                'Service was slow, food arrived cold.',
+                'Overpriced for the portion size.'
+            ];
+
+            const isGood = Math.random() > 0.3;
+            await api('/reviews', {
+                method: 'POST',
+                body: JSON.stringify({
+                    platform: platforms[Math.floor(Math.random() * platforms.length)],
+                    author_name: names[Math.floor(Math.random() * names.length)],
+                    rating: isGood ? (4 + Math.floor(Math.random() * 2)) : (1 + Math.floor(Math.random() * 2)),
+                    text: isGood ? goodTexts[Math.floor(Math.random() * goodTexts.length)] : badTexts[Math.floor(Math.random() * badTexts.length)]
+                })
+            });
+
+            showToast('Test review added');
+            if (currentTab === 'reviews') {
+                renderReviews();
+            } else if (currentTab === 'dashboard') {
+                renderDashboard();
+            }
+        }
+
+        // ===== SETTINGS =====
+        async function renderSettings() {
+            const settings = await api('/settings');
+            appData.settings = settings;
+
+            let html = '<div style="max-width:600px">';
+
+            // AI Config
+            html += '<div class="settings-card">';
+            html += '<div class="settings-header">';
+            html += '<div class="settings-title">AI Configuration</div>';
+            html += '<div class="settings-desc">Connect Claude to enable AI features</div>';
+            html += '</div>';
+            html += '<div class="settings-body">';
+            html += '<div class="form-group">';
+            html += '<label class="form-label">Claude API Key</label>';
+            html += '<input type="password" class="form-input" id="claude-key" value="' + (settings.claude_api_key || '') + '" placeholder="sk-ant-...">';
+            html += '<div class="form-hint">Get your key from <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a></div>';
+            html += '</div>';
+            html += '<button class="btn btn-gold" onclick="saveApiKey()">Save</button>';
+            html += '</div></div>';
+
+            // Notifications
+            html += '<div class="settings-card">';
+            html += '<div class="settings-header">';
+            html += '<div class="settings-title">Notifications</div>';
+            html += '<div class="settings-desc">Get alerts for negative reviews</div>';
+            html += '</div>';
+            html += '<div class="settings-body">';
+            html += '<div class="form-group">';
+            html += '<label class="form-label">Email for Alerts</label>';
+            html += '<input type="email" class="form-input" id="alert-email" value="' + (settings.notification_email || '') + '" placeholder="you@example.com">';
+            html += '</div>';
+            html += '<button class="btn btn-gold" onclick="saveEmail()">Save</button>';
+            html += '</div></div>';
+
+            // Platforms
+            html += '<div class="settings-card">';
+            html += '<div class="settings-header">';
+            html += '<div class="settings-title">Connected Platforms</div>';
+            html += '<div class="settings-desc">Social media integrations</div>';
+            html += '</div>';
+            html += '<div class="settings-body">';
+            html += '<div class="platform-row"><div class="platform-icon ig">📷</div><div class="platform-info"><div class="platform-name">Instagram</div><div class="platform-status">Coming soon</div></div></div>';
+            html += '<div class="platform-row"><div class="platform-icon tt">🎵</div><div class="platform-info"><div class="platform-name">TikTok</div><div class="platform-status">Coming soon</div></div></div>';
+            html += '<div class="platform-row"><div class="platform-icon g">G</div><div class="platform-info"><div class="platform-name">Google Business</div><div class="platform-status">Coming soon</div></div></div>';
+            html += '</div></div>';
+
+            html += '</div>';
+
+            document.getElementById('content').innerHTML = html;
+        }
+
+        async function saveApiKey() {
+            const key = document.getElementById('claude-key').value;
+            await api('/settings', {
+                method: 'POST',
+                body: JSON.stringify({ claude_api_key: key })
+            });
+            showToast('API key saved');
+            checkAIStatus();
+        }
+
+        async function saveEmail() {
+            const email = document.getElementById('alert-email').value;
+            await api('/settings', {
+                method: 'POST',
+                body: JSON.stringify({ notification_email: email })
+            });
+            showToast('Email saved');
+        }
+
+        // ===== AI STATUS =====
+        async function checkAIStatus() {
+            const settings = await api('/settings');
+            const dot = document.getElementById('ai-dot');
+            const text = document.getElementById('ai-status');
+
+            if (settings.claude_api_key) {
+                dot.classList.add('online');
+                text.textContent = 'AI Ready';
+            } else {
+                dot.classList.remove('online');
+                text.textContent = 'API key required';
+            }
+        }
+
+        // ===== REFRESH =====
+        async function refresh() {
+            showToast('Refreshing...', 'warning');
+            await renderPage();
+            showToast('Refreshed');
+        }
+
+        // ===== INIT =====
+        checkAIStatus();
+        renderPage();
     </script>
 </body>
 </html>
