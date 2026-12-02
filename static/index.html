@@ -3,384 +3,1045 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Mantraa - AI Automation Hub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        gold: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#d4af37', 600: '#b8972e', 700: '#92752c', 800: '#78621d', 900: '#5c4a16' },
-                        dark: { 50: '#f7f7f7', 100: '#e3e3e3', 200: '#c8c8c8', 300: '#a4a4a4', 400: '#818181', 500: '#666666', 600: '#515151', 700: '#434343', 800: '#383838', 900: '#1a1a1a', 950: '#0a0a0a' }
-                    },
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
+    <title>Mantraa · Social Automation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        * { scrollbar-width: thin; scrollbar-color: #2a2a2a #0a0a0a; }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
-        
-        body { background: #0a0a0a; }
-        
-        .glass { background: rgba(26, 26, 26, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05); }
-        .glass-hover:hover { background: rgba(26, 26, 26, 0.95); border-color: rgba(212, 175, 55, 0.3); }
-        
-        .gradient-gold { background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%); }
-        .gradient-gold-text { background: linear-gradient(135deg, #d4af37, #f4d03f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        
-        .glow { box-shadow: 0 0 40px rgba(212, 175, 55, 0.15); }
-        .glow-sm { box-shadow: 0 0 20px rgba(212, 175, 55, 0.1); }
-        
-        .stat-card { 
-            background: linear-gradient(145deg, rgba(26,26,26,0.9), rgba(20,20,20,0.9));
-            border: 1px solid rgba(255,255,255,0.03);
-            position: relative;
-            overflow: hidden;
-        }
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
-        }
-        
-        .sidebar-link {
-            transition: all 0.2s ease;
-            position: relative;
-        }
-        .sidebar-link::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 3px;
-            height: 0;
-            background: #d4af37;
-            border-radius: 0 2px 2px 0;
-            transition: height 0.2s ease;
-        }
-        .sidebar-link.active::before, .sidebar-link:hover::before {
-            height: 60%;
-        }
-        .sidebar-link.active {
-            background: rgba(212, 175, 55, 0.1);
-            color: #d4af37;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #d4af37 0%, #c9a432 100%);
-            color: #000;
-            font-weight: 600;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
-        }
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
-        }
-        .btn-primary:active { transform: translateY(0); }
-        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-        
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            color: #d4af37;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-        .btn-secondary:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: #d4af37;
-        }
-        
-        .input-field {
-            background: rgba(17, 17, 17, 0.8);
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: all 0.2s ease;
-        }
-        .input-field:focus {
-            border-color: rgba(212, 175, 55, 0.5);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
-            outline: none;
-        }
-        
-        .upload-zone {
-            border: 2px dashed rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .upload-zone::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(212,175,55,0.05) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        .upload-zone:hover::before { opacity: 1; }
-        .upload-zone:hover { border-color: rgba(212, 175, 55, 0.5); }
-        .upload-zone.dragover { border-color: #d4af37; background: rgba(212, 175, 55, 0.05); }
-        
-        .review-card { transition: all 0.2s ease; }
-        .review-card:hover { transform: translateX(4px); }
-        .review-positive { border-left: 3px solid #22c55e; }
-        .review-negative { border-left: 3px solid #ef4444; }
-        
-        .badge {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-        }
-        .badge-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-        .badge-tiktok { background: #000; border: 1px solid #25f4ee; }
-        .badge-google { background: #4285f4; }
-        .badge-tripadvisor { background: #00af87; }
-        
-        .pulse { animation: pulse 2s infinite; }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-        
-        .fade-in { animation: fadeIn 0.3s ease; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .slide-in { animation: slideIn 0.3s ease; }
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-10px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        
-        .number-animate {
-            display: inline-block;
-            transition: all 0.3s ease;
-        }
-        
-        .tooltip {
-            position: relative;
-        }
-        .tooltip::after {
-            content: attr(data-tip);
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 6px 12px;
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 6px;
-            font-size: 12px;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.2s ease;
-        }
-        .tooltip:hover::after {
-            opacity: 1;
-            bottom: calc(100% + 8px);
+        :root {
+            --bg: #09090b;
+            --bg-raised: #18181b;
+            --bg-elevated: #27272a;
+            --border: #27272a;
+            --border-subtle: #1f1f23;
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #c9a227;
+            --accent-hover: #d4af37;
+            --accent-muted: rgba(201, 162, 39, 0.1);
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 8px;
+            --radius-lg: 12px;
         }
 
-        /* Platform specific styles */
-        .platform-icon {
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { font-size: 15px; }
+        
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection { background: var(--accent); color: var(--bg); }
+        
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--bg-elevated); }
+
+        /* Layout */
+        .layout { display: flex; min-height: 100vh; }
+        
+        .sidebar {
+            width: 240px;
+            background: var(--bg);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .logo {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .logo h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav { padding: 16px 12px; flex: 1; }
+        
+        .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            padding: 0 8px;
+            margin-bottom: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: 0.9rem;
+            font-weight: 450;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-raised);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: var(--accent-muted);
+            color: var(--accent);
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 1.75;
+            flex-shrink: 0;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: var(--danger);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--warning);
+        }
+
+        .status-dot.online { background: var(--success); }
+        .status-dot.offline { background: var(--danger); }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            margin-left: 240px;
+            min-height: 100vh;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 50;
+        }
+
+        .header-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .content {
+            padding: 32px;
+            max-width: 1400px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-raised);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-elevated);
+            border-color: var(--bg-elevated);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-raised);
+            color: var(--text);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-raised);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-raised);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .stat-change {
+            font-size: 0.75rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-change.positive { color: var(--success); }
+        .stat-change.negative { color: var(--danger); }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* Activity list */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
             width: 32px;
             height: 32px;
-            border-radius: 8px;
+            border-radius: var(--radius);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
-        }
-        .platform-instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
-        .platform-tiktok { background: #000; border: 1px solid #25f4ee; }
-        .platform-google { background: #4285f4; }
-
-        /* Loading skeleton */
-        .skeleton {
-            background: linear-gradient(90deg, #1a1a1a 25%, #252525 50%, #1a1a1a 75%);
-            background-size: 200% 100%;
-            animation: skeleton 1.5s infinite;
-        }
-        @keyframes skeleton {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
+            flex-shrink: 0;
+            font-size: 0.9rem;
         }
 
-        /* Toast notifications */
-        .toast {
+        .activity-icon.success { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+        .activity-icon.warning { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .activity-icon.danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+        .activity-icon.info { background: var(--accent-muted); color: var(--accent); }
+
+        .activity-content { flex: 1; min-width: 0; }
+        
+        .activity-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .activity-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text);
+            transition: all 0.15s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-muted);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Upload zone */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent);
+            background: var(--accent-muted);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-muted);
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-muted);
+        }
+
+        .upload-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .upload-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Media grid */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .media-item {
+            aspect-ratio: 1;
+            background: var(--bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-remove {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 24px;
+            height: 24px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+
+        .media-item:hover .media-remove {
+            opacity: 1;
+        }
+
+        /* Reviews */
+        .review-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            gap: 16px;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-rating {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 6px;
+        }
+
+        .review-star {
+            width: 14px;
+            height: 14px;
+            color: var(--accent);
+        }
+
+        .review-star.empty {
+            color: var(--border);
+        }
+
+        .review-content { flex: 1; }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .review-author {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .review-platform {
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+        }
+
+        .review-platform.google { background: #4285f415; color: #4285f4; }
+        .review-platform.tripadvisor { background: #00af8715; color: #00af87; }
+
+        .review-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .review-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .review-status {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-badge {
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .status-badge.pending { background: var(--accent-muted); color: var(--accent); }
+        .status-badge.responded { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+        .status-badge.flagged { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+        /* Schedule */
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        .schedule-platform {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .schedule-platform.instagram {
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+        }
+
+        .schedule-platform.tiktok {
+            background: #000;
+            border: 1px solid #25f4ee;
+        }
+
+        .schedule-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .schedule-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .schedule-type {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+        }
+
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: var(--bg-elevated);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--text-muted);
+        }
+
+        .empty-title {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .empty-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* Toast */
+        .toast-container {
             position: fixed;
             bottom: 24px;
             right: 24px;
-            padding: 16px 24px;
-            border-radius: 12px;
-            font-weight: 500;
             z-index: 1000;
-            animation: toastIn 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .toast {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
-        .toast-success { background: rgba(34, 197, 94, 0.9); color: white; }
-        .toast-error { background: rgba(239, 68, 68, 0.9); color: white; }
-        .toast-warning { background: rgba(245, 158, 11, 0.9); color: white; }
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+        .toast.warning { border-color: var(--warning); }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg);
+            padding: 4px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tab:hover {
+            color: var(--text);
+        }
+
+        .tab.active {
+            background: var(--bg-raised);
+            color: var(--text);
+        }
+
+        /* Preview card */
+        .preview-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .preview-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .preview-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--bg);
+        }
+
+        .preview-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .preview-body {
+            padding: 16px;
+        }
+
+        .preview-caption {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        /* Code block for scripts */
+        .script-output {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            color: var(--text-secondary);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        /* Alert banner */
+        .alert {
+            padding: 16px 20px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .alert-icon {
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .alert-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; }
+            .content { padding: 20px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Utility */
+        .hidden { display: none !important; }
+        .text-success { color: var(--success); }
+        .text-warning { color: var(--warning); }
+        .text-danger { color: var(--danger); }
+        .text-muted { color: var(--text-muted); }
+        .mt-2 { margin-top: 8px; }
+        .mt-4 { margin-top: 16px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
     </style>
 </head>
-<body class="min-h-screen font-sans text-white antialiased">
-    <div id="app" class="flex">
+<body>
+    <div class="layout">
         <!-- Sidebar -->
-        <aside class="w-72 h-screen glass fixed left-0 top-0 flex flex-col z-50">
-            <!-- Logo -->
-            <div class="p-6 border-b border-white/5">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl gradient-gold flex items-center justify-center">
-                        <span class="text-xl">🍛</span>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-bold"><span class="gradient-gold-text">The</span> Mantraa</h1>
-                        <p class="text-xs text-dark-400">AI Automation Hub</p>
-                    </div>
-                </div>
+        <aside class="sidebar">
+            <div class="logo">
+                <h1><span>mantraa</span>.</h1>
             </div>
+            
+            <nav class="nav">
+                <div class="nav-section">
+                    <div class="nav-label">Overview</div>
+                    <div class="nav-item active" data-tab="dashboard">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        Dashboard
+                    </div>
+                </div>
 
-            <!-- Navigation -->
-            <nav class="flex-1 p-4 space-y-1" id="nav">
-                <div class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer text-dark-400 hover:text-gold-500" data-tab="dashboard">
-                    <span class="text-xl">📊</span>
-                    <span class="font-medium">Dashboard</span>
+                <div class="nav-section">
+                    <div class="nav-label">Create</div>
+                    <div class="nav-item" data-tab="content">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                        Content Studio
+                    </div>
+                    <div class="nav-item" data-tab="schedule">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Scheduler
+                    </div>
                 </div>
-                <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer text-dark-400 hover:text-gold-500" data-tab="content">
-                    <span class="text-xl">🎬</span>
-                    <span class="font-medium">Content Studio</span>
+
+                <div class="nav-section">
+                    <div class="nav-label">Monitor</div>
+                    <div class="nav-item" data-tab="reviews">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Reviews
+                        <span class="nav-badge hidden" id="review-badge">0</span>
+                    </div>
                 </div>
-                <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer text-dark-400 hover:text-gold-500" data-tab="schedule">
-                    <span class="text-xl">📅</span>
-                    <span class="font-medium">Scheduler</span>
-                </div>
-                <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer text-dark-400 hover:text-gold-500" data-tab="reviews">
-                    <span class="text-xl">⭐</span>
-                    <span class="font-medium">Reviews</span>
-                    <span id="review-badge" class="hidden ml-auto bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
-                </div>
-                <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer text-dark-400 hover:text-gold-500" data-tab="analytics">
-                    <span class="text-xl">📈</span>
-                    <span class="font-medium">Analytics</span>
-                </div>
-                <div class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer text-dark-400 hover:text-gold-500" data-tab="settings">
-                    <span class="text-xl">⚙️</span>
-                    <span class="font-medium">Settings</span>
+
+                <div class="nav-section">
+                    <div class="nav-label">System</div>
+                    <div class="nav-item" data-tab="settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Settings
+                    </div>
                 </div>
             </nav>
 
-            <!-- AI Status -->
-            <div class="p-4 border-t border-white/5">
-                <div class="glass rounded-xl p-4">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm text-dark-400">AI Status</span>
-                        <div class="flex items-center gap-2">
-                            <div id="ai-dot" class="w-2 h-2 rounded-full bg-yellow-500 pulse"></div>
-                            <span id="ai-status-text" class="text-xs text-yellow-500">Checking...</span>
-                        </div>
-                    </div>
-                    <div class="text-xs text-dark-500">
-                        Powered by Claude AI
-                    </div>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot" id="ai-status-dot"></span>
+                    <span id="ai-status-text">Checking API...</span>
                 </div>
             </div>
         </aside>
 
         <!-- Main Content -->
-        <main class="ml-72 flex-1 min-h-screen">
-            <!-- Top Bar -->
-            <header class="sticky top-0 z-40 glass border-b border-white/5 px-8 py-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 id="page-title" class="text-2xl font-bold">Dashboard</h2>
-                        <p id="page-subtitle" class="text-sm text-dark-400">Welcome back! Here's your overview.</p>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <button class="btn-secondary px-4 py-2 rounded-xl text-sm" onclick="syncData()">
-                            🔄 Sync
-                        </button>
-                        <button class="btn-primary px-5 py-2.5 rounded-xl text-sm" onclick="switchTab('content')">
-                            + Create Content
-                        </button>
-                    </div>
+        <main class="main">
+            <header class="header">
+                <div class="header-title" id="header-title">Dashboard</div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="syncData()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                        Sync
+                    </button>
+                    <button class="btn btn-primary" onclick="switchTab('content')">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        New Content
+                    </button>
                 </div>
             </header>
 
-            <!-- Page Content -->
-            <div id="main-content" class="p-8">
-                <!-- Content loaded dynamically -->
+            <div class="content" id="main-content">
+                <!-- Dynamic content -->
             </div>
         </main>
     </div>
 
-    <!-- Toast Container -->
-    <div id="toast-container"></div>
+    <div class="toast-container" id="toast-container"></div>
 
     <script>
-        // ============== STATE ==============
+        // State
         let currentTab = 'dashboard';
-        let state = {
-            settings: {},
-            reviews: [],
-            posts: [],
-            activities: [],
-            media: []
-        };
+        let state = { settings: {}, reviews: [], posts: [], activities: [], media: [] };
 
-        // ============== API ==============
+        // API
         async function api(endpoint, options = {}) {
             try {
-                const response = await fetch(`/api${endpoint}`, {
+                const res = await fetch(`/api${endpoint}`, {
                     headers: { 'Content-Type': 'application/json', ...options.headers },
                     ...options
                 });
-                const data = await response.json();
+                const data = await res.json();
                 if (data.error) throw new Error(data.error);
                 return data;
             } catch (e) {
                 console.error('API Error:', e);
-                showToast(e.message, 'error');
+                toast(e.message, 'error');
                 return { error: e.message };
             }
         }
 
-        // ============== TOAST ==============
-        function showToast(message, type = 'success') {
+        // Toast
+        function toast(message, type = 'success') {
             const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast toast-${type}`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 4000);
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${type === 'error' ? '#ef4444' : type === 'warning' ? '#f59e0b' : '#22c55e'}" stroke-width="2">
+                    ${type === 'error' ? '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>' : type === 'warning' ? '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>' : '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'}
+                </svg>
+                ${message}
+            `;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
         }
 
-        // ============== NAVIGATION ==============
-        document.getElementById('nav').addEventListener('click', (e) => {
-            const link = e.target.closest('.sidebar-link');
-            if (link) {
-                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-                currentTab = link.dataset.tab;
-                renderContent();
+        // Navigation
+        document.querySelector('.nav').addEventListener('click', (e) => {
+            const item = e.target.closest('.nav-item');
+            if (item) {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                currentTab = item.dataset.tab;
+                render();
             }
         });
 
@@ -388,49 +1049,40 @@
             document.querySelector(`[data-tab="${tab}"]`)?.click();
         }
 
-        // ============== RENDER ==============
-        async function renderContent() {
+        // Time helper
+        function timeAgo(date) {
+            const seconds = Math.floor((new Date() - new Date(date)) / 1000);
+            if (seconds < 60) return 'just now';
+            if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+            return `${Math.floor(seconds / 86400)}d ago`;
+        }
+
+        // Render
+        async function render() {
             const main = document.getElementById('main-content');
-            main.innerHTML = renderSkeleton();
-
             const titles = {
-                dashboard: ['Dashboard', 'Welcome back! Here\'s your overview.'],
-                content: ['Content Studio', 'Create AI-powered content for your platforms.'],
-                schedule: ['Post Scheduler', 'Plan and automate your content calendar.'],
-                reviews: ['Review Manager', 'Monitor and respond to customer reviews.'],
-                analytics: ['Analytics', 'Track your performance across platforms.'],
-                settings: ['Settings', 'Configure your automation preferences.']
+                dashboard: 'Dashboard',
+                content: 'Content Studio',
+                schedule: 'Scheduler',
+                reviews: 'Reviews',
+                settings: 'Settings'
             };
-
-            document.getElementById('page-title').textContent = titles[currentTab]?.[0] || 'Dashboard';
-            document.getElementById('page-subtitle').textContent = titles[currentTab]?.[1] || '';
+            document.getElementById('header-title').textContent = titles[currentTab] || 'Dashboard';
 
             switch(currentTab) {
                 case 'dashboard': await renderDashboard(); break;
-                case 'content': await renderContentStudio(); break;
-                case 'schedule': await renderScheduler(); break;
+                case 'content': await renderContent(); break;
+                case 'schedule': await renderSchedule(); break;
                 case 'reviews': await renderReviews(); break;
-                case 'analytics': renderAnalytics(); break;
                 case 'settings': await renderSettings(); break;
             }
         }
 
-        function renderSkeleton() {
-            return `
-                <div class="grid grid-cols-4 gap-6 mb-8">
-                    ${[1,2,3,4].map(() => '<div class="h-32 rounded-2xl skeleton"></div>').join('')}
-                </div>
-                <div class="grid grid-cols-2 gap-6">
-                    <div class="h-64 rounded-2xl skeleton"></div>
-                    <div class="h-64 rounded-2xl skeleton"></div>
-                </div>
-            `;
-        }
-
-        // ============== DASHBOARD ==============
+        // Dashboard
         async function renderDashboard() {
             const [activity, reviews, posts, settings] = await Promise.all([
-                api('/activity?limit=8'),
+                api('/activity?limit=5'),
                 api('/reviews?responded=false'),
                 api('/posts?status=scheduled'),
                 api('/settings')
@@ -441,11 +1093,7 @@
             state.posts = posts.posts || [];
             state.settings = settings;
 
-            const pending = state.reviews.filter(r => !r.response);
-            const negative = pending.filter(r => r.rating < 4);
-            const positive = pending.filter(r => r.rating >= 4);
-
-            // Update review badge
+            const negative = state.reviews.filter(r => r.rating < 4);
             const badge = document.getElementById('review-badge');
             if (negative.length > 0) {
                 badge.textContent = negative.length;
@@ -455,254 +1103,190 @@
             }
 
             document.getElementById('main-content').innerHTML = `
-                <div class="fade-in space-y-8">
-                    <!-- Stats Grid -->
-                    <div class="grid grid-cols-4 gap-6">
-                        <div class="stat-card rounded-2xl p-6 glow-sm">
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="platform-icon platform-instagram text-white">📱</div>
-                                <span class="text-xs text-dark-400 bg-dark-800 px-2 py-1 rounded-full">This week</span>
-                            </div>
-                            <p class="text-3xl font-bold mb-1">${state.posts.length}</p>
-                            <p class="text-sm text-dark-400">Scheduled Posts</p>
+                ${negative.length > 0 ? `
+                    <div class="alert alert-danger">
+                        <div class="alert-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                         </div>
-                        <div class="stat-card rounded-2xl p-6 glow-sm">
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">⭐</div>
-                                <span class="text-xs text-green-400 bg-green-500/10 px-2 py-1 rounded-full">+${positive.length} new</span>
-                            </div>
-                            <p class="text-3xl font-bold mb-1">${positive.length}</p>
-                            <p class="text-sm text-dark-400">Positive Reviews</p>
+                        <div class="alert-content">
+                            <div class="alert-title">${negative.length} negative review${negative.length > 1 ? 's' : ''} need attention</div>
+                            <div class="alert-text">These reviews require a personal response from your team.</div>
                         </div>
-                        <div class="stat-card rounded-2xl p-6 glow-sm">
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">⚠️</div>
-                                ${negative.length > 0 ? '<span class="text-xs text-red-400 bg-red-500/10 px-2 py-1 rounded-full pulse">Action needed</span>' : '<span class="text-xs text-dark-400 bg-dark-800 px-2 py-1 rounded-full">All good</span>'}
-                            </div>
-                            <p class="text-3xl font-bold mb-1 ${negative.length > 0 ? 'text-red-400' : 'text-green-400'}">${negative.length}</p>
-                            <p class="text-sm text-dark-400">Need Attention</p>
+                        <button class="btn btn-secondary" onclick="switchTab('reviews')">View Reviews</button>
+                    </div>
+                ` : ''}
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Scheduled
                         </div>
-                        <div class="stat-card rounded-2xl p-6 glow-sm">
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="w-8 h-8 rounded-lg bg-gold-500/20 flex items-center justify-center">🤖</div>
-                                <span class="text-xs text-gold-400 bg-gold-500/10 px-2 py-1 rounded-full">AI Powered</span>
-                            </div>
-                            <p class="text-3xl font-bold mb-1">${state.activities.length}</p>
-                            <p class="text-sm text-dark-400">AI Actions Today</p>
+                        <div class="stat-value">${state.posts.length}</div>
+                        <div class="stat-change positive">Posts queued</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            Positive Reviews
+                        </div>
+                        <div class="stat-value">${state.reviews.filter(r => r.rating >= 4).length}</div>
+                        <div class="stat-change positive">Ready to respond</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                            Need Attention
+                        </div>
+                        <div class="stat-value ${negative.length > 0 ? 'text-danger' : ''}">${negative.length}</div>
+                        <div class="stat-change ${negative.length > 0 ? 'negative' : 'positive'}">${negative.length > 0 ? 'Action required' : 'All clear'}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                            AI Actions
+                        </div>
+                        <div class="stat-value">${state.activities.length}</div>
+                        <div class="stat-change">Today</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Recent Activity</span>
+                        </div>
+                        <div class="card-body" style="padding: 0;">
+                            ${state.activities.length === 0 ? `
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                    </div>
+                                    <div class="empty-title">No activity yet</div>
+                                    <div class="empty-text">Start creating content to see your AI activity feed.</div>
+                                </div>
+                            ` : `
+                                <div class="activity-list" style="padding: 8px 20px;">
+                                    ${state.activities.map(a => `
+                                        <div class="activity-item">
+                                            <div class="activity-icon ${a.status === 'success' ? 'success' : a.status === 'error' ? 'danger' : 'warning'}">
+                                                ${a.status === 'success' ? '✓' : a.status === 'error' ? '✗' : '!'}
+                                            </div>
+                                            <div class="activity-content">
+                                                <div class="activity-title">${a.action}</div>
+                                                ${a.details ? `<div class="activity-meta">${a.details}</div>` : ''}
+                                            </div>
+                                            <div class="activity-time">${timeAgo(a.created_at)}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
                         </div>
                     </div>
 
-                    ${negative.length > 0 ? `
-                        <!-- Alert Banner -->
-                        <div class="glass rounded-2xl p-6 border border-red-500/30 bg-red-500/5 flex items-center justify-between slide-in">
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center text-2xl">⚠️</div>
-                                <div>
-                                    <h3 class="font-semibold text-red-400">Negative Review Alert</h3>
-                                    <p class="text-sm text-dark-400">${negative.length} review${negative.length > 1 ? 's' : ''} require${negative.length === 1 ? 's' : ''} your personal attention</p>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Quick Actions</span>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <button class="btn btn-secondary" style="height: 70px; flex-direction: column; gap: 8px;" onclick="switchTab('content')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                                    Create Script
+                                </button>
+                                <button class="btn btn-secondary" style="height: 70px; flex-direction: column; gap: 8px;" onclick="switchTab('reviews')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                    View Reviews
+                                </button>
+                                <button class="btn btn-secondary" style="height: 70px; flex-direction: column; gap: 8px;" onclick="switchTab('schedule')">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    Schedule Post
+                                </button>
+                                <button class="btn btn-secondary" style="height: 70px; flex-direction: column; gap: 8px;" onclick="addTestReview()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                    Test Review
+                                </button>
+                            </div>
+                            ${!state.settings.claude_api_key ? `
+                                <div style="margin-top: 20px; padding: 16px; background: var(--accent-muted); border-radius: var(--radius); border: 1px solid rgba(201, 162, 39, 0.2);">
+                                    <div style="font-size: 0.85rem; font-weight: 500; margin-bottom: 4px;">Setup Required</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">Add your Claude API key to enable AI features.</div>
+                                    <button class="btn btn-primary btn-sm" onclick="switchTab('settings')">Go to Settings</button>
                                 </div>
-                            </div>
-                            <button class="btn-primary px-5 py-2.5 rounded-xl text-sm" onclick="switchTab('reviews')">
-                                View Reviews →
-                            </button>
-                        </div>
-                    ` : ''}
-
-                    <!-- Two Column Layout -->
-                    <div class="grid grid-cols-2 gap-6">
-                        <!-- Quick Actions -->
-                        <div class="glass rounded-2xl p-6">
-                            <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
-                                <span>⚡</span> Quick Actions
-                            </h3>
-                            <div class="grid grid-cols-2 gap-4">
-                                <button onclick="switchTab('content')" class="glass-hover rounded-xl p-4 text-left transition-all hover:scale-[1.02]">
-                                    <div class="text-2xl mb-2">🎬</div>
-                                    <p class="font-medium">Create Reel Script</p>
-                                    <p class="text-xs text-dark-400 mt-1">AI-powered content</p>
-                                </button>
-                                <button onclick="switchTab('reviews')" class="glass-hover rounded-xl p-4 text-left transition-all hover:scale-[1.02]">
-                                    <div class="text-2xl mb-2">💬</div>
-                                    <p class="font-medium">Respond to Reviews</p>
-                                    <p class="text-xs text-dark-400 mt-1">${pending.length} pending</p>
-                                </button>
-                                <button onclick="switchTab('schedule')" class="glass-hover rounded-xl p-4 text-left transition-all hover:scale-[1.02]">
-                                    <div class="text-2xl mb-2">📅</div>
-                                    <p class="font-medium">Schedule Post</p>
-                                    <p class="text-xs text-dark-400 mt-1">Plan ahead</p>
-                                </button>
-                                <button onclick="addTestReview()" class="glass-hover rounded-xl p-4 text-left transition-all hover:scale-[1.02]">
-                                    <div class="text-2xl mb-2">🧪</div>
-                                    <p class="font-medium">Add Test Review</p>
-                                    <p class="text-xs text-dark-400 mt-1">For testing</p>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Activity Feed -->
-                        <div class="glass rounded-2xl p-6">
-                            <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
-                                <span>🤖</span> AI Activity Feed
-                            </h3>
-                            <div class="space-y-3 max-h-64 overflow-y-auto pr-2">
-                                ${state.activities.length === 0 ? `
-                                    <div class="text-center py-8">
-                                        <div class="text-4xl mb-3 opacity-50">🤖</div>
-                                        <p class="text-dark-400">No AI activity yet</p>
-                                        <p class="text-xs text-dark-500 mt-1">Generate your first script to get started</p>
-                                    </div>
-                                ` : state.activities.map(a => `
-                                    <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-dark-800/50 transition-colors">
-                                        <div class="w-8 h-8 rounded-lg ${a.status === 'success' ? 'bg-green-500/20 text-green-400' : a.status === 'error' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'} flex items-center justify-center text-sm">
-                                            ${a.status === 'success' ? '✓' : a.status === 'error' ? '✗' : '!'}
-                                        </div>
-                                        <div class="flex-1 min-w-0">
-                                            <p class="text-sm font-medium truncate">${a.action}</p>
-                                            ${a.details ? `<p class="text-xs text-dark-400 truncate">${a.details}</p>` : ''}
-                                        </div>
-                                        <span class="text-xs text-dark-500 whitespace-nowrap">${timeAgo(a.created_at)}</span>
-                                    </div>
-                                `).join('')}
-                            </div>
+                            ` : ''}
                         </div>
                     </div>
-
-                    <!-- Setup Guide (if no Claude key) -->
-                    ${!state.settings.claude_api_key ? `
-                        <div class="glass rounded-2xl p-6 border border-gold-500/30 glow">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="w-12 h-12 rounded-xl gradient-gold flex items-center justify-center text-2xl">🚀</div>
-                                <div>
-                                    <h3 class="font-semibold">Complete Your Setup</h3>
-                                    <p class="text-sm text-dark-400">Add your Claude API key to unlock AI features</p>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-4 gap-4">
-                                <div class="glass-hover rounded-xl p-4 text-center ${state.settings.claude_api_key ? 'opacity-50' : ''}">
-                                    <div class="w-10 h-10 mx-auto mb-3 rounded-full ${state.settings.claude_api_key ? 'bg-green-500/20 text-green-400' : 'bg-gold-500/20 text-gold-400'} flex items-center justify-center">
-                                        ${state.settings.claude_api_key ? '✓' : '1'}
-                                    </div>
-                                    <p class="text-sm font-medium">Add API Key</p>
-                                    <p class="text-xs text-dark-400 mt-1">Claude AI</p>
-                                </div>
-                                <div class="glass-hover rounded-xl p-4 text-center opacity-50">
-                                    <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-dark-700 flex items-center justify-center">2</div>
-                                    <p class="text-sm font-medium">Generate Script</p>
-                                    <p class="text-xs text-dark-400 mt-1">Content Studio</p>
-                                </div>
-                                <div class="glass-hover rounded-xl p-4 text-center opacity-50">
-                                    <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-dark-700 flex items-center justify-center">3</div>
-                                    <p class="text-sm font-medium">Connect Platforms</p>
-                                    <p class="text-xs text-dark-400 mt-1">Instagram & TikTok</p>
-                                </div>
-                                <div class="glass-hover rounded-xl p-4 text-center opacity-50">
-                                    <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-dark-700 flex items-center justify-center">4</div>
-                                    <p class="text-sm font-medium">Automate</p>
-                                    <p class="text-xs text-dark-400 mt-1">Set & forget</p>
-                                </div>
-                            </div>
-                            <button onclick="switchTab('settings')" class="btn-primary w-full mt-6 py-3 rounded-xl">
-                                Go to Settings →
-                            </button>
-                        </div>
-                    ` : ''}
                 </div>
             `;
         }
 
-        // ============== CONTENT STUDIO ==============
-        async function renderContentStudio() {
+        // Content Studio
+        async function renderContent() {
             document.getElementById('main-content').innerHTML = `
-                <div class="fade-in space-y-6">
-                    <div id="content-error" class="hidden glass rounded-xl p-4 border border-red-500/30 bg-red-500/5 text-red-400"></div>
-                    
-                    <div class="grid grid-cols-2 gap-6">
-                        <!-- Upload Section -->
-                        <div class="glass rounded-2xl p-6">
-                            <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
-                                <span>📁</span> Media Upload
-                            </h3>
-                            <div class="upload-zone rounded-xl p-8 text-center cursor-pointer" id="upload-zone" onclick="document.getElementById('file-input').click()">
-                                <input type="file" id="file-input" multiple accept="video/*,image/*" class="hidden" onchange="handleUpload(this.files)">
-                                <div class="text-5xl mb-4 opacity-70">📁</div>
-                                <p class="font-medium mb-2">Drop files here or click to upload</p>
-                                <p class="text-sm text-dark-400">Supports MP4, MOV, JPG, PNG up to 100MB</p>
-                            </div>
-                            <div id="uploaded-files" class="mt-4 space-y-2"></div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Create Content</span>
                         </div>
-
-                        <!-- AI Script Generator -->
-                        <div class="glass rounded-2xl p-6">
-                            <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
-                                <span>🤖</span> AI Script Generator
-                            </h3>
-                            <div class="space-y-4">
-                                <div class="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-sm text-dark-400 mb-2">Content Type</label>
-                                        <select id="content-type" class="input-field w-full rounded-xl px-4 py-3">
-                                            <option value="reel">🎬 Instagram Reel</option>
-                                            <option value="post">📸 Feed Post</option>
-                                            <option value="story">📱 Story</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm text-dark-400 mb-2">Platform</label>
-                                        <select id="platform" class="input-field w-full rounded-xl px-4 py-3">
-                                            <option value="instagram">📸 Instagram</option>
-                                            <option value="tiktok">🎵 TikTok</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block text-sm text-dark-400 mb-2">Tone & Style</label>
-                                    <select id="tone" class="input-field w-full rounded-xl px-4 py-3">
-                                        <option>🎉 Engaging & Fun</option>
-                                        <option>✨ Professional & Elegant</option>
-                                        <option>😊 Casual & Friendly</option>
-                                        <option>👑 Luxurious & Exclusive</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm text-dark-400 mb-2">Content Focus</label>
-                                    <select id="focus" class="input-field w-full rounded-xl px-4 py-3">
-                                        <option>🍛 Food & Dishes</option>
-                                        <option>🏠 Ambiance & Interior</option>
-                                        <option>👨‍🍳 Chef & Kitchen</option>
-                                        <option>😋 Customer Experience</option>
-                                        <option>🎉 Special Event/Offer</option>
-                                    </select>
-                                </div>
-                                <button id="generate-btn" onclick="generateScript()" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-base">
-                                    ✨ Generate AI Script
-                                </button>
+                        <div class="card-body">
+                            <div class="tabs">
+                                <button class="tab active" onclick="setContentType('reel')">Reel Script</button>
+                                <button class="tab" onclick="setContentType('post')">Post Caption</button>
+                                <button class="tab" onclick="setContentType('story')">Story</button>
                             </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Media</label>
+                                <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+                                    <div class="upload-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    </div>
+                                    <div class="upload-text">Drop files here or click to upload</div>
+                                    <div class="upload-hint">JPG, PNG, MP4 up to 50MB</div>
+                                </div>
+                                <input type="file" id="file-input" accept="image/*,video/*" multiple style="display: none;" onchange="handleFiles(this.files)">
+                                <div class="media-grid" id="media-preview"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Topic or Theme (optional)</label>
+                                <input type="text" class="form-input" id="topic-input" placeholder="e.g., Weekend brunch special, Chef's new creation...">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Tone</label>
+                                <select class="form-input" id="tone-select">
+                                    <option value="casual">Casual & Friendly</option>
+                                    <option value="professional">Professional</option>
+                                    <option value="excited">Excited & Energetic</option>
+                                    <option value="elegant">Elegant & Sophisticated</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%;" id="generate-btn" onclick="generateContent()">
+                                Generate with AI
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Generated Script -->
-                    <div id="script-result" class="hidden glass rounded-2xl p-6 glow">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-lg font-semibold flex items-center gap-2">
-                                <span>📝</span> Generated Script
-                            </h3>
-                            <div class="flex items-center gap-2">
-                                <button onclick="copyScript()" class="btn-secondary px-4 py-2 rounded-lg text-sm">
-                                    📋 Copy
-                                </button>
-                                <button onclick="generateScript()" class="btn-secondary px-4 py-2 rounded-lg text-sm">
-                                    🔄 Regenerate
-                                </button>
-                            </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Preview</span>
+                            <button class="btn btn-ghost btn-sm" onclick="copyScript()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                Copy
+                            </button>
                         </div>
-                        <div id="script-text" class="bg-dark-900 rounded-xl p-6 text-sm leading-relaxed whitespace-pre-wrap max-h-96 overflow-y-auto font-mono"></div>
-                        <div class="flex gap-4 mt-6">
-                            <button class="btn-primary flex-1 py-3 rounded-xl">
-                                📅 Schedule This Content
-                            </button>
-                            <button class="btn-secondary flex-1 py-3 rounded-xl">
-                                💾 Save as Draft
-                            </button>
+                        <div class="card-body">
+                            <div id="script-preview">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                    </div>
+                                    <div class="empty-title">No content yet</div>
+                                    <div class="empty-text">Upload media and generate a script to see the preview.</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -712,580 +1296,395 @@
             const zone = document.getElementById('upload-zone');
             zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
             zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-            zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('dragover'); handleUpload(e.dataTransfer.files); });
+            zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
         }
 
-        async function handleUpload(files) {
-            if (!files.length) return;
-            
-            const formData = new FormData();
-            for (let f of files) formData.append('files', f);
-            
-            const container = document.getElementById('uploaded-files');
-            container.innerHTML = '<div class="text-center py-4 text-dark-400"><span class="pulse">Uploading...</span></div>';
-            
-            const data = await fetch('/api/upload', { method: 'POST', body: formData }).then(r => r.json());
-            
-            if (data.files) {
-                state.media = data.files;
-                container.innerHTML = data.files.map(f => `
-                    <div class="flex items-center justify-between p-4 glass rounded-xl slide-in">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-dark-700 flex items-center justify-center">
-                                ${f.originalName.match(/\.(mp4|mov|avi|webm)$/i) ? '🎥' : '🖼️'}
-                            </div>
-                            <div>
-                                <p class="font-medium text-sm">${f.originalName}</p>
-                                <p class="text-xs text-dark-400">Ready to use</p>
-                            </div>
-                        </div>
-                        <span class="text-green-400 text-sm">✓</span>
-                    </div>
-                `).join('');
-                showToast(`${data.files.length} file(s) uploaded successfully`);
-            } else {
-                container.innerHTML = '';
-                showToast('Upload failed', 'error');
-            }
+        let contentType = 'reel';
+        function setContentType(type) {
+            contentType = type;
+            document.querySelectorAll('.tab').forEach((t, i) => {
+                t.classList.toggle('active', ['reel', 'post', 'story'][i] === type);
+            });
         }
 
-        async function generateScript() {
+        function handleFiles(files) {
+            const preview = document.getElementById('media-preview');
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    state.media.push({ file, url: e.target.result, type: file.type });
+                    renderMediaPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderMediaPreview() {
+            const preview = document.getElementById('media-preview');
+            preview.innerHTML = state.media.map((m, i) => `
+                <div class="media-item">
+                    ${m.type.startsWith('video') ? `<video src="${m.url}"></video>` : `<img src="${m.url}">`}
+                    <button class="media-remove" onclick="removeMedia(${i})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function removeMedia(index) {
+            state.media.splice(index, 1);
+            renderMediaPreview();
+        }
+
+        async function generateContent() {
             const btn = document.getElementById('generate-btn');
-            const originalText = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<span class="pulse">✨ Generating with Claude AI...</span>';
-            
-            document.getElementById('content-error').classList.add('hidden');
+            const topic = document.getElementById('topic-input').value;
+            const tone = document.getElementById('tone-select').value;
 
-            const data = await api('/ai/generate-script', {
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Generating...';
+
+            const result = await api('/generate-script', {
                 method: 'POST',
                 body: JSON.stringify({
-                    contentType: document.getElementById('content-type').value,
-                    platform: document.getElementById('platform').value,
-                    tone: document.getElementById('tone').value,
-                    focus: document.getElementById('focus').value
+                    content_type: contentType,
+                    topic: topic || 'delicious food at The Mantraa Barcelona',
+                    tone,
+                    platform: 'instagram'
                 })
             });
 
             btn.disabled = false;
-            btn.innerHTML = originalText;
+            btn.textContent = 'Generate with AI';
 
-            if (data.error) {
-                const errorEl = document.getElementById('content-error');
-                errorEl.textContent = '⚠️ ' + data.error;
-                errorEl.classList.remove('hidden');
-            } else if (data.script) {
-                document.getElementById('script-text').textContent = data.script;
-                document.getElementById('script-result').classList.remove('hidden');
-                document.getElementById('script-result').scrollIntoView({ behavior: 'smooth' });
-                showToast('Script generated successfully!');
+            if (result.script) {
+                document.getElementById('script-preview').innerHTML = `
+                    <div class="script-output">${result.script}</div>
+                    <div class="mt-4" style="display: flex; gap: 8px;">
+                        <button class="btn btn-primary" onclick="scheduleContent()">Schedule Post</button>
+                        <button class="btn btn-secondary" onclick="generateContent()">Regenerate</button>
+                    </div>
+                `;
+                toast('Script generated successfully');
             }
         }
 
         function copyScript() {
-            navigator.clipboard.writeText(document.getElementById('script-text').textContent);
-            showToast('Script copied to clipboard!');
-        }
-
-        // ============== REVIEWS ==============
-        async function renderReviews() {
-            const data = await api('/reviews');
-            state.reviews = data.reviews || [];
-
-            const pending = state.reviews.filter(r => !r.response);
-            const positive = pending.filter(r => r.rating >= 4);
-            const negative = pending.filter(r => r.rating < 4);
-            const responded = state.reviews.filter(r => r.response);
-
-            document.getElementById('main-content').innerHTML = `
-                <div class="fade-in space-y-6">
-                    <div id="review-error" class="hidden glass rounded-xl p-4 border border-red-500/30 bg-red-500/5 text-red-400"></div>
-                    
-                    <!-- Stats -->
-                    <div class="grid grid-cols-4 gap-4">
-                        <div class="glass rounded-xl p-4 text-center">
-                            <p class="text-3xl font-bold">${state.reviews.length}</p>
-                            <p class="text-sm text-dark-400">Total Reviews</p>
-                        </div>
-                        <div class="glass rounded-xl p-4 text-center">
-                            <p class="text-3xl font-bold text-green-400">${positive.length}</p>
-                            <p class="text-sm text-dark-400">Positive (4-5★)</p>
-                        </div>
-                        <div class="glass rounded-xl p-4 text-center">
-                            <p class="text-3xl font-bold text-red-400">${negative.length}</p>
-                            <p class="text-sm text-dark-400">Need Attention</p>
-                        </div>
-                        <div class="glass rounded-xl p-4 text-center">
-                            <p class="text-3xl font-bold text-gold-400">${responded.length}</p>
-                            <p class="text-sm text-dark-400">Responded</p>
-                        </div>
-                    </div>
-
-                    <!-- Review Columns -->
-                    <div class="grid grid-cols-2 gap-6">
-                        <!-- Positive Reviews -->
-                        <div class="glass rounded-2xl p-6">
-                            <div class="flex items-center justify-between mb-6">
-                                <h3 class="text-lg font-semibold text-green-400 flex items-center gap-2">
-                                    <span>✨</span> Positive Reviews
-                                </h3>
-                                <span class="text-sm text-dark-400">${positive.length} pending</span>
-                            </div>
-                            <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
-                                ${positive.length === 0 ? `
-                                    <div class="text-center py-12">
-                                        <div class="text-4xl mb-3">🎉</div>
-                                        <p class="text-dark-400">All caught up!</p>
-                                        <p class="text-xs text-dark-500 mt-1">No pending positive reviews</p>
-                                    </div>
-                                ` : positive.map(r => renderReviewCard(r, true)).join('')}
-                            </div>
-                        </div>
-
-                        <!-- Negative Reviews -->
-                        <div class="glass rounded-2xl p-6">
-                            <div class="flex items-center justify-between mb-6">
-                                <h3 class="text-lg font-semibold text-red-400 flex items-center gap-2">
-                                    <span>⚠️</span> Need Personal Response
-                                </h3>
-                                <span class="text-sm text-dark-400">${negative.length} pending</span>
-                            </div>
-                            <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
-                                ${negative.length === 0 ? `
-                                    <div class="text-center py-12">
-                                        <div class="text-4xl mb-3">🌟</div>
-                                        <p class="text-dark-400">No negative reviews!</p>
-                                        <p class="text-xs text-dark-500 mt-1">Your customers love you</p>
-                                    </div>
-                                ` : negative.map(r => renderReviewCard(r, false)).join('')}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Test Review Button -->
-                    <div class="flex justify-center">
-                        <button onclick="addTestReview()" class="btn-secondary px-6 py-3 rounded-xl">
-                            🧪 Add Test Review (for testing)
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderReviewCard(r, isPositive) {
-            const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
-            return `
-                <div class="review-card ${isPositive ? 'review-positive' : 'review-negative'} glass rounded-xl p-4">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="badge badge-google text-white">${r.platform}</span>
-                        <span class="text-yellow-400 text-sm">${stars}</span>
-                    </div>
-                    <p class="font-medium text-sm mb-1">${r.author_name}</p>
-                    <p class="text-sm text-dark-300 mb-3 line-clamp-3">${r.text}</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-dark-500">${timeAgo(r.review_time)}</span>
-                        ${isPositive ? `
-                            <button onclick="generateResponse(${r.id}, '${escapeHtml(r.author_name)}', ${r.rating}, '${escapeHtml(r.text)}', '${r.platform}')" class="text-sm text-gold-400 hover:text-gold-300 font-medium">
-                                Generate AI Response →
-                            </button>
-                        ` : `
-                            <span class="text-xs text-red-400">Requires personal response</span>
-                        `}
-                    </div>
-                    <div id="resp-${r.id}" class="hidden mt-4 pt-4 border-t border-white/5">
-                        <textarea id="resp-text-${r.id}" class="input-field w-full rounded-xl px-4 py-3 text-sm" rows="3" placeholder="AI response will appear here..."></textarea>
-                        <div class="flex gap-2 mt-3">
-                            <button onclick="sendResponse(${r.id})" class="btn-primary flex-1 py-2 rounded-lg text-sm">Send Response</button>
-                            <button onclick="generateResponse(${r.id}, '${escapeHtml(r.author_name)}', ${r.rating}, '${escapeHtml(r.text)}', '${r.platform}')" class="btn-secondary flex-1 py-2 rounded-lg text-sm">Regenerate</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        async function generateResponse(id, name, rating, text, platform) {
-            const data = await api('/ai/generate-response', {
-                method: 'POST',
-                body: JSON.stringify({ authorName: name, rating, text, platform })
-            });
-
-            if (data.response) {
-                document.getElementById(`resp-${id}`).classList.remove('hidden');
-                document.getElementById(`resp-text-${id}`).value = data.response;
-                showToast('AI response generated!');
+            const script = document.querySelector('.script-output');
+            if (script) {
+                navigator.clipboard.writeText(script.textContent);
+                toast('Copied to clipboard');
             }
         }
 
-        async function sendResponse(id) {
-            const response = document.getElementById(`resp-text-${id}`).value;
-            if (!response) return;
+        // Schedule
+        async function renderSchedule() {
+            const { posts } = await api('/posts');
+            state.posts = posts || [];
 
-            await api('/reviews', {
-                method: 'POST',
-                body: JSON.stringify({ action: 'respond', reviewId: id, response })
-            });
-            showToast('Response sent successfully!');
+            document.getElementById('main-content').innerHTML = `
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Scheduled Posts</span>
+                        <button class="btn btn-primary btn-sm" onclick="switchTab('content')">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            New Post
+                        </button>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        ${state.posts.length === 0 ? `
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </div>
+                                <div class="empty-title">No scheduled posts</div>
+                                <div class="empty-text">Create content and schedule it to appear here.</div>
+                            </div>
+                        ` : state.posts.map(p => `
+                            <div class="schedule-item">
+                                <div class="schedule-time">${new Date(p.scheduled_time).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}<br>${new Date(p.scheduled_time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</div>
+                                <div class="schedule-platform ${p.platform}">
+                                    ${p.platform === 'instagram' ? '📸' : '🎵'}
+                                </div>
+                                <div class="schedule-content">
+                                    <div class="schedule-title">${p.caption?.slice(0, 50) || 'Untitled'}...</div>
+                                    <div class="schedule-type">${p.content_type}</div>
+                                </div>
+                                <button class="btn btn-ghost btn-sm" onclick="deletePost(${p.id})">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function deletePost(id) {
+            await api(`/posts/${id}`, { method: 'DELETE' });
+            toast('Post deleted');
+            renderSchedule();
+        }
+
+        // Reviews
+        async function renderReviews() {
+            const { reviews } = await api('/reviews');
+            state.reviews = reviews || [];
+
+            const pending = state.reviews.filter(r => !r.response);
+            const negative = pending.filter(r => r.rating < 4);
+
+            document.getElementById('main-content').innerHTML = `
+                ${negative.length > 0 ? `
+                    <div class="alert alert-warning">
+                        <div class="alert-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-title">Reviews needing personal attention</div>
+                            <div class="alert-text">${negative.length} negative review${negative.length > 1 ? 's' : ''} should not be auto-responded. Handle these personally.</div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">All Reviews (${state.reviews.length})</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-secondary btn-sm" onclick="autoRespondAll()">Auto-respond to positive</button>
+                            <button class="btn btn-ghost btn-sm" onclick="addTestReview()">Add Test</button>
+                        </div>
+                    </div>
+                    <div class="card-body" style="padding: 0;">
+                        ${state.reviews.length === 0 ? `
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                </div>
+                                <div class="empty-title">No reviews yet</div>
+                                <div class="empty-text">Reviews from Google and TripAdvisor will appear here.</div>
+                            </div>
+                        ` : state.reviews.map(r => `
+                            <div class="review-item">
+                                <div class="review-content">
+                                    <div class="review-header">
+                                        <span class="review-author">${r.author_name}</span>
+                                        <span class="review-platform ${r.platform}">${r.platform}</span>
+                                        <span class="text-muted" style="font-size: 0.75rem;">${timeAgo(r.created_at)}</span>
+                                    </div>
+                                    <div class="review-rating">
+                                        ${[1,2,3,4,5].map(i => `
+                                            <svg class="review-star ${i > r.rating ? 'empty' : ''}" viewBox="0 0 24 24" fill="${i <= r.rating ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                            </svg>
+                                        `).join('')}
+                                    </div>
+                                    <div class="review-text">${r.text}</div>
+                                    ${r.response ? `
+                                        <div style="margin-top: 12px; padding: 12px; background: var(--bg); border-radius: var(--radius); border-left: 2px solid var(--accent);">
+                                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">Your response</div>
+                                            <div style="font-size: 0.85rem;">${r.response}</div>
+                                        </div>
+                                    ` : `
+                                        <div class="review-actions">
+                                            ${r.rating >= 4 ? `<button class="btn btn-primary btn-sm" onclick="respondToReview(${r.id})">Generate Response</button>` : `<button class="btn btn-secondary btn-sm" onclick="flagReview(${r.id})">Flag for Personal Response</button>`}
+                                        </div>
+                                    `}
+                                </div>
+                                <div class="review-status">
+                                    <span class="status-badge ${r.response ? 'responded' : r.rating < 4 ? 'flagged' : 'pending'}">
+                                        ${r.response ? 'Responded' : r.rating < 4 ? 'Needs Attention' : 'Pending'}
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function respondToReview(id) {
+            toast('Generating response...', 'warning');
+            const result = await api(`/reviews/${id}/respond`, { method: 'POST' });
+            if (result.response) {
+                toast('Response generated');
+                renderReviews();
+            }
+        }
+
+        async function autoRespondAll() {
+            const positive = state.reviews.filter(r => r.rating >= 4 && !r.response);
+            if (positive.length === 0) {
+                toast('No positive reviews to respond to', 'warning');
+                return;
+            }
+            toast(`Responding to ${positive.length} reviews...`, 'warning');
+            for (const r of positive) {
+                await api(`/reviews/${r.id}/respond`, { method: 'POST' });
+            }
+            toast(`Responded to ${positive.length} reviews`);
             renderReviews();
         }
 
         async function addTestReview() {
-            const ratings = [5, 5, 5, 5, 4, 4, 3, 2];
-            const rating = ratings[Math.floor(Math.random() * ratings.length)];
-            const texts = {
-                5: ["Absolutely incredible! Best Indian food in Barcelona! 🔥", "The butter chicken was divine. Will definitely come back!", "Amazing ambiance and even better food. Highly recommend!"],
-                4: ["Great food, service was a bit slow but worth the wait.", "Really good curry, wish portions were slightly bigger."],
-                3: ["Decent food, nothing special. Expected more for the price."],
-                2: ["Disappointed with the service. Food was cold when it arrived."]
-            };
-            const names = ["Maria G.", "John D.", "Sophie L.", "Carlos M.", "Emma W.", "Luis R.", "Anna K.", "David P."];
+            const platforms = ['google', 'tripadvisor'];
+            const names = ['Maria G.', 'John D.', 'Sophie L.', 'Carlos M.', 'Emma W.'];
+            const positiveTexts = [
+                'Amazing food and incredible atmosphere! The butter chicken was to die for.',
+                'Best Indian restaurant in Barcelona. The staff is so friendly and welcoming.',
+                'We had a wonderful dinner here. The naan bread is freshly made and delicious!',
+                'Fantastic experience! Will definitely come back for the weekend brunch.'
+            ];
+            const negativeTexts = [
+                'Service was slow and the food was cold when it arrived. Disappointed.',
+                'Not what I expected. Overpriced for the portion size.'
+            ];
 
+            const isPositive = Math.random() > 0.3;
             await api('/reviews', {
                 method: 'POST',
                 body: JSON.stringify({
-                    action: 'add',
-                    platform: Math.random() > 0.3 ? 'Google' : 'Tripadvisor',
+                    platform: platforms[Math.floor(Math.random() * platforms.length)],
                     author_name: names[Math.floor(Math.random() * names.length)],
-                    rating,
-                    text: texts[rating][Math.floor(Math.random() * texts[rating].length)]
+                    rating: isPositive ? (4 + Math.floor(Math.random() * 2)) : (1 + Math.floor(Math.random() * 2)),
+                    text: isPositive ? positiveTexts[Math.floor(Math.random() * positiveTexts.length)] : negativeTexts[Math.floor(Math.random() * negativeTexts.length)]
                 })
             });
-            showToast('Test review added!');
-            renderReviews();
+            toast('Test review added');
+            if (currentTab === 'reviews') renderReviews();
+            else if (currentTab === 'dashboard') renderDashboard();
         }
 
-        // ============== SCHEDULER ==============
-        async function renderScheduler() {
-            const data = await api('/posts');
-            state.posts = data.posts || [];
-
-            document.getElementById('main-content').innerHTML = `
-                <div class="fade-in space-y-6">
-                    <div class="glass rounded-2xl p-6">
-                        <div class="flex items-center justify-between mb-6">
-                            <h3 class="text-lg font-semibold flex items-center gap-2">
-                                <span>📋</span> Scheduled Posts
-                            </h3>
-                            <button onclick="quickSchedule()" class="btn-primary px-5 py-2.5 rounded-xl text-sm">
-                                + Quick Schedule
-                            </button>
-                        </div>
-                        
-                        ${state.posts.length === 0 ? `
-                            <div class="text-center py-16">
-                                <div class="text-6xl mb-4 opacity-50">📅</div>
-                                <p class="text-xl font-medium text-dark-300 mb-2">No posts scheduled</p>
-                                <p class="text-dark-400 mb-6">Create content and schedule it for automatic posting</p>
-                                <button onclick="switchTab('content')" class="btn-primary px-6 py-3 rounded-xl">
-                                    Create Content First →
-                                </button>
-                            </div>
-                        ` : `
-                            <div class="space-y-3">
-                                ${state.posts.map(p => `
-                                    <div class="flex items-center justify-between p-4 glass rounded-xl hover:bg-dark-800/50 transition-colors">
-                                        <div class="flex items-center gap-4">
-                                            <div class="platform-icon ${p.platform === 'instagram' ? 'platform-instagram' : 'platform-tiktok'} text-white text-sm">
-                                                ${p.platform === 'instagram' ? '📸' : '🎵'}
-                                            </div>
-                                            <div>
-                                                <p class="font-medium">${p.title || 'Scheduled Post'}</p>
-                                                <p class="text-sm text-dark-400">${formatDate(p.scheduled_time)}</p>
-                                            </div>
-                                        </div>
-                                        <div class="flex items-center gap-3">
-                                            <span class="text-xs px-3 py-1.5 rounded-full ${p.status === 'scheduled' ? 'bg-yellow-500/20 text-yellow-400' : p.status === 'published' ? 'bg-green-500/20 text-green-400' : 'bg-dark-700 text-dark-400'}">
-                                                ${p.status}
-                                            </span>
-                                            <button onclick="cancelPost(${p.id})" class="text-dark-400 hover:text-red-400 transition-colors">
-                                                ✕
-                                            </button>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        `}
-                    </div>
-                </div>
-            `;
-        }
-
-        async function quickSchedule() {
-            const tomorrow = new Date(Date.now() + 86400000);
-            tomorrow.setHours(12, 0, 0, 0);
-            
-            await api('/posts', {
-                method: 'POST',
-                body: JSON.stringify({
-                    action: 'schedule',
-                    platform: 'instagram',
-                    scheduledTime: tomorrow.toISOString()
-                })
-            });
-            showToast('Post scheduled for tomorrow at noon!');
-            renderScheduler();
-        }
-
-        async function cancelPost(id) {
-            await api('/posts', {
-                method: 'POST',
-                body: JSON.stringify({ action: 'cancel', postId: id })
-            });
-            showToast('Post cancelled');
-            renderScheduler();
-        }
-
-        // ============== ANALYTICS ==============
-        function renderAnalytics() {
-            document.getElementById('main-content').innerHTML = `
-                <div class="fade-in">
-                    <div class="glass rounded-2xl p-12 text-center">
-                        <div class="text-6xl mb-6 opacity-50">📊</div>
-                        <h3 class="text-2xl font-bold mb-3">Analytics Coming Soon</h3>
-                        <p class="text-dark-400 max-w-md mx-auto">
-                            Track engagement, reach, and performance across all your connected platforms. 
-                            Connect Instagram and TikTok to unlock detailed analytics.
-                        </p>
-                        <button onclick="switchTab('settings')" class="btn-primary px-6 py-3 rounded-xl mt-8">
-                            Connect Platforms →
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        // ============== SETTINGS ==============
+        // Settings
         async function renderSettings() {
-            const data = await api('/settings');
-            state.settings = data;
+            const settings = await api('/settings');
+            state.settings = settings;
 
             document.getElementById('main-content').innerHTML = `
-                <div class="fade-in space-y-6">
-                    <div id="settings-msg" class="hidden glass rounded-xl p-4"></div>
-
-                    <!-- AI Configuration -->
-                    <div class="glass rounded-2xl p-6 ${!state.settings.claude_api_key ? 'border border-gold-500/30 glow' : ''}">
-                        <div class="flex items-center gap-4 mb-6">
-                            <div class="w-12 h-12 rounded-xl ${state.settings.claude_api_key ? 'bg-green-500/20' : 'gradient-gold'} flex items-center justify-center text-xl">
-                                ${state.settings.claude_api_key ? '✓' : '🤖'}
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-semibold">Claude AI Configuration</h3>
-                                <p class="text-sm text-dark-400">${state.settings.claude_api_key ? 'AI is connected and ready' : 'Required for AI features'}</p>
-                            </div>
+                <div style="max-width: 600px;">
+                    <div class="card mb-6">
+                        <div class="card-header">
+                            <span class="card-title">AI Configuration</span>
                         </div>
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">API Key</label>
-                                <div class="flex gap-3">
-                                    <input type="password" id="claude_api_key" placeholder="${state.settings.claude_api_key || 'sk-ant-api03-...'}" class="input-field flex-1 rounded-xl px-4 py-3">
-                                    <button onclick="saveApiKey()" class="btn-primary px-6 rounded-xl">Save Key</button>
-                                </div>
-                                <p class="text-xs text-dark-500 mt-2">
-                                    Get your API key from <a href="https://console.anthropic.com/" target="_blank" class="text-gold-400 hover:underline">console.anthropic.com</a>
-                                </p>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Claude API Key</label>
+                                <input type="password" class="form-input" id="claude-key" value="${settings.claude_api_key || ''}" placeholder="sk-ant-...">
+                                <div class="form-hint">Get your API key from <a href="https://console.anthropic.com/" target="_blank" style="color: var(--accent);">console.anthropic.com</a></div>
                             </div>
+                            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
                         </div>
                     </div>
 
-                    <!-- Business Settings -->
-                    <div class="glass rounded-2xl p-6">
-                        <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
-                            <span>🏪</span> Business Information
-                        </h3>
-                        <div class="grid grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">Business Name</label>
-                                <input id="business_name" value="${state.settings.business_name || ''}" class="input-field w-full rounded-xl px-4 py-3">
+                    <div class="card mb-6">
+                        <div class="card-header">
+                            <span class="card-title">Notifications</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Email for Alerts</label>
+                                <input type="email" class="form-input" id="alert-email" value="${settings.notification_email || ''}" placeholder="you@example.com">
+                                <div class="form-hint">Receive alerts when negative reviews are detected</div>
                             </div>
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">Website</label>
-                                <input id="website" value="${state.settings.website || ''}" class="input-field w-full rounded-xl px-4 py-3">
-                            </div>
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">Alert Email</label>
-                                <input id="email" type="email" value="${state.settings.email || ''}" placeholder="owner@themantraa.com" class="input-field w-full rounded-xl px-4 py-3">
-                            </div>
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">Posts per Day</label>
-                                <select id="posts_per_day" class="input-field w-full rounded-xl px-4 py-3">
-                                    <option value="1" ${state.settings.posts_per_day == 1 ? 'selected' : ''}>1 post/day</option>
-                                    <option value="2" ${state.settings.posts_per_day == 2 ? 'selected' : ''}>2 posts/day</option>
-                                    <option value="3" ${state.settings.posts_per_day == 3 ? 'selected' : ''}>3 posts/day</option>
-                                </select>
-                            </div>
+                            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
                         </div>
                     </div>
 
-                    <!-- AI Personality -->
-                    <div class="glass rounded-2xl p-6">
-                        <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
-                            <span>✨</span> AI Personality & Branding
-                        </h3>
-                        <div class="space-y-6">
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">Brand Voice</label>
-                                <select id="brand_voice" class="input-field w-full rounded-xl px-4 py-3">
-                                    <option ${state.settings.brand_voice === 'Warm & Welcoming' ? 'selected' : ''}>Warm & Welcoming</option>
-                                    <option ${state.settings.brand_voice === 'Professional & Elegant' ? 'selected' : ''}>Professional & Elegant</option>
-                                    <option ${state.settings.brand_voice === 'Fun & Playful' ? 'selected' : ''}>Fun & Playful</option>
-                                    <option ${state.settings.brand_voice === 'Luxurious & Exclusive' ? 'selected' : ''}>Luxurious & Exclusive</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">Signature Hashtags</label>
-                                <input id="hashtags" value="${state.settings.hashtags || ''}" class="input-field w-full rounded-xl px-4 py-3" placeholder="#TheMantraa #BarcelonaFood">
-                            </div>
-                            <div>
-                                <label class="block text-sm text-dark-400 mb-2">Keywords to Include</label>
-                                <input id="keywords" value="${state.settings.keywords || ''}" class="input-field w-full rounded-xl px-4 py-3" placeholder="authentic, traditional, Barcelona">
-                            </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Connected Platforms</span>
                         </div>
-                    </div>
-
-                    <!-- Platform Connections -->
-                    <div class="glass rounded-2xl p-6">
-                        <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
-                            <span>🔗</span> Platform Connections
-                        </h3>
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-4 glass rounded-xl">
-                                <div class="flex items-center gap-4">
-                                    <div class="platform-icon platform-instagram text-white">📸</div>
-                                    <div>
-                                        <p class="font-medium">Instagram</p>
-                                        <p class="text-sm text-dark-400">Post reels and images</p>
+                        <div class="card-body">
+                            <div style="display: grid; gap: 12px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg); border-radius: var(--radius);">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); display: flex; align-items: center; justify-content: center;">📸</div>
+                                        <div>
+                                            <div style="font-weight: 500;">Instagram</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Post reels and stories</div>
+                                        </div>
                                     </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Coming soon</span>
                                 </div>
-                                <span class="text-sm ${state.settings.instagram_access_token ? 'text-green-400' : 'text-dark-400'}">
-                                    ${state.settings.instagram_access_token ? '✓ Connected' : 'Not connected'}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between p-4 glass rounded-xl">
-                                <div class="flex items-center gap-4">
-                                    <div class="platform-icon platform-tiktok text-white">🎵</div>
-                                    <div>
-                                        <p class="font-medium">TikTok</p>
-                                        <p class="text-sm text-dark-400">Post short videos</p>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg); border-radius: var(--radius);">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 40px; height: 40px; border-radius: 8px; background: #000; border: 1px solid #25f4ee; display: flex; align-items: center; justify-content: center;">🎵</div>
+                                        <div>
+                                            <div style="font-weight: 500;">TikTok</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Post short videos</div>
+                                        </div>
                                     </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Coming soon</span>
                                 </div>
-                                <span class="text-sm ${state.settings.tiktok_access_token ? 'text-green-400' : 'text-dark-400'}">
-                                    ${state.settings.tiktok_access_token ? '✓ Connected' : 'Not connected'}
-                                </span>
-                            </div>
-                            <div class="flex items-center justify-between p-4 glass rounded-xl">
-                                <div class="flex items-center gap-4">
-                                    <div class="platform-icon platform-google text-white">🔍</div>
-                                    <div>
-                                        <p class="font-medium">Google Business</p>
-                                        <p class="text-sm text-dark-400">Reviews & photos</p>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg); border-radius: var(--radius);">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 40px; height: 40px; border-radius: 8px; background: #4285f4; display: flex; align-items: center; justify-content: center;">G</div>
+                                        <div>
+                                            <div style="font-weight: 500;">Google Business</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Monitor reviews</div>
+                                        </div>
                                     </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Coming soon</span>
                                 </div>
-                                <span class="text-sm ${state.settings.google_refresh_token ? 'text-green-400' : 'text-dark-400'}">
-                                    ${state.settings.google_refresh_token ? '✓ Connected' : 'Not connected'}
-                                </span>
                             </div>
                         </div>
-                        <p class="text-xs text-dark-500 mt-4">
-                            Platform connections require API credentials. Contact support for setup assistance.
-                        </p>
                     </div>
-
-                    <button onclick="saveAllSettings()" class="btn-primary w-full py-4 rounded-xl text-base font-semibold">
-                        💾 Save All Settings
-                    </button>
                 </div>
             `;
         }
 
-        async function saveApiKey() {
-            const key = document.getElementById('claude_api_key').value;
-            if (!key) {
-                showToast('Please enter an API key', 'warning');
-                return;
-            }
+        async function saveSettings() {
+            const claudeKey = document.getElementById('claude-key')?.value;
+            const email = document.getElementById('alert-email')?.value;
 
             await api('/settings', {
-                method: 'PUT',
-                body: JSON.stringify({ claude_api_key: key })
-            });
-            
-            document.getElementById('claude_api_key').value = '';
-            showToast('API key saved successfully!');
-            checkAIStatus();
-            renderSettings();
-        }
-
-        async function saveAllSettings() {
-            await api('/settings', {
-                method: 'PUT',
+                method: 'POST',
                 body: JSON.stringify({
-                    business_name: document.getElementById('business_name').value,
-                    website: document.getElementById('website').value,
-                    email: document.getElementById('email').value,
-                    posts_per_day: parseInt(document.getElementById('posts_per_day').value),
-                    brand_voice: document.getElementById('brand_voice').value,
-                    hashtags: document.getElementById('hashtags').value,
-                    keywords: document.getElementById('keywords').value
+                    claude_api_key: claudeKey,
+                    notification_email: email
                 })
             });
-            showToast('Settings saved successfully!');
+            toast('Settings saved');
+            checkAIStatus();
         }
 
-        // ============== UTILITIES ==============
-        function timeAgo(dateString) {
-            if (!dateString) return '';
-            const date = new Date(dateString);
-            const now = new Date();
-            const diff = Math.floor((now - date) / 1000);
-            
-            if (diff < 60) return 'Just now';
-            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-            if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-            if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
-            return date.toLocaleDateString();
-        }
-
-        function formatDate(dateString) {
-            if (!dateString) return '';
-            const date = new Date(dateString);
-            return date.toLocaleDateString('en-US', { 
-                weekday: 'short', 
-                month: 'short', 
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-        }
-
-        function escapeHtml(text) {
-            return text.replace(/'/g, "\\'").replace(/"/g, '\\"');
-        }
-
+        // AI Status
         async function checkAIStatus() {
-            const data = await api('/settings');
-            const dot = document.getElementById('ai-dot');
+            const dot = document.getElementById('ai-status-dot');
             const text = document.getElementById('ai-status-text');
-            
-            if (data.claude_api_key) {
-                dot.className = 'w-2 h-2 rounded-full bg-green-500';
-                text.textContent = 'Connected';
-                text.className = 'text-xs text-green-500';
+            const settings = await api('/settings');
+
+            if (settings.claude_api_key) {
+                dot.classList.add('online');
+                dot.classList.remove('offline');
+                text.textContent = 'AI Ready';
             } else {
-                dot.className = 'w-2 h-2 rounded-full bg-yellow-500 pulse';
-                text.textContent = 'Setup needed';
-                text.className = 'text-xs text-yellow-500';
+                dot.classList.remove('online');
+                dot.classList.add('offline');
+                text.textContent = 'API key required';
             }
         }
 
+        // Sync
         async function syncData() {
-            showToast('Syncing data...');
-            await renderContent();
-            showToast('Data synced!');
+            toast('Syncing...', 'warning');
+            await Promise.all([
+                api('/activity?limit=5'),
+                api('/reviews'),
+                api('/posts'),
+                api('/settings')
+            ]);
+            toast('Synced successfully');
+            render();
         }
 
-        // ============== INIT ==============
+        // Schedule content (placeholder)
+        function scheduleContent() {
+            toast('Opening scheduler...', 'warning');
+            switchTab('schedule');
+        }
+
+        // Init
         checkAIStatus();
-        renderContent();
+        render();
     </script>
 </body>
 </html>
